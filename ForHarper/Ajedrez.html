@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harper's Spanish Chess Lab — El Ajedrez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #FF79AC;
+      --pink-light: #FFB3D1;
+      --pink-soft: #FFEBF2;
+      --mint: #2EC4B6;
+      --mint-soft: #E6F8F6;
+      --yellow: #FF9F1C;
+      --yellow-soft: #FFF6E5;
+      --black: #121118;
+      --white: #FFFFFF;
+      --gray-bg: #FAFAFC;
+      --border: #EAE6F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--gray-bg);
+      color: var(--black);
+      line-height: 1.6;
+      padding: 18px 14px 80px;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    /* Sticky Module Navigation */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      background: rgba(250, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 12px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      box-shadow: 0 6px 20px rgba(18, 17, 24, 0.06);
+    }
+
+    .nav-pill {
+      font-family: 'Fredoka', sans-serif;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--white);
+      border: 2px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--pink) 0%, #ff93bd 50%, var(--yellow) 100%);
+      color: var(--white);
+      border-radius: 30px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(255, 121, 172, 0.28);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.26);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; letter-spacing: 0.2px; }
+    .hero h1 { font-size: 2.35rem; margin-bottom: 8px; }
+    .hero p { font-size: 1.06rem; font-weight: 600; max-width: 780px; margin: 0 auto; }
+
+    /* Module Sections */
+    .module-card {
+      background: var(--white);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 22px rgba(18, 17, 24, 0.04);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .module-title { font-size: 1.7rem; color: var(--black); }
+
+    .badge-pill {
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .badge-pink { background: var(--pink-soft); border: 2px solid var(--pink); color: #9e1b52; }
+    .badge-mint { background: var(--mint-soft); border: 2px solid var(--mint); color: #0c6e64; }
+    .badge-yellow { background: var(--yellow-soft); border: 2px solid var(--yellow); color: #9a5b00; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .box { border-radius: 22px; padding: 18px 20px; border: 2.5px solid; }
+    .box-pink { background: var(--pink-soft); border-color: var(--pink); }
+    .box-mint { background: var(--mint-soft); border-color: var(--mint); }
+    .box-yellow { background: var(--yellow-soft); border-color: var(--yellow); }
+
+    .box h3, .box h4 { margin-bottom: 8px; font-size: 1.15rem; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.96rem; }
+    th, td { border: 2px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--pink-soft); font-family: 'Fredoka', sans-serif; }
+    .yellow-th th { background: var(--yellow-soft); }
+    tr:nth-child(even) td { background: #fcfbfd; }
+
+    .ending-highlight {
+      background: var(--yellow);
+      color: var(--white);
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Interactive Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .flashcard {
+      perspective: 900px;
+      height: 195px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fc-front, .fc-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid;
+      box-shadow: 0 4px 10px rgba(18, 17, 24, 0.05);
+    }
+
+    .fc-front {
+      background: var(--white);
+      border-color: var(--pink-light);
+    }
+
+    .fc-back {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      transform: rotateY(180deg);
+    }
+
+    .chess-glyph {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    .fc-rule-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: #a61c56;
+      margin-bottom: 6px;
+    }
+
+    .fc-rule-tag.fem {
+      background: var(--yellow-soft);
+      color: #9a5b00;
+    }
+
+    .fc-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+
+    .fc-hint {
+      font-size: 0.76rem;
+      color: #6c687d;
+      font-weight: 600;
+    }
+
+    .fc-en {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      color: #0b6e64;
+      margin-bottom: 6px;
+    }
+
+    .fc-sound {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--black);
+      background: var(--white);
+      padding: 5px 9px;
+      border-radius: 10px;
+      line-height: 1.35;
+    }
+
+    /* Interactive Mini Chessboard */
+    .board-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0;
+    }
+
+    .board-wrapper {
+      display: grid;
+      grid-template-columns: 24px repeat(8, 42px);
+      grid-template-rows: repeat(8, 42px) 24px;
+      gap: 0;
+      border: 3px solid var(--black);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(18, 17, 24, 0.08);
+    }
+
+    .coord-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      background: var(--pink-soft);
+      color: var(--black);
+    }
+
+    .square {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      user-select: none;
+    }
+
+    .square.light { background: #FFF8FB; }
+    .square.dark { background: var(--pink-light); }
+    .square:hover { box-shadow: inset 0 0 0 3px var(--yellow); }
+    .square.active-sq { box-shadow: inset 0 0 0 3.5px var(--mint); background: var(--mint-soft) !important; }
+
+    .board-info {
+      flex: 1;
+      min-width: 260px;
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--yellow);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .coord-display {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--black);
+      background: var(--white);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    /* Exercises & Drills */
+    .exercise-panel {
+      background: var(--gray-bg);
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .ex-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--pink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-item {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .q-text { font-weight: 700; margin-bottom: 9px; font-size: 1rem; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn-opt {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-opt:hover { border-color: var(--pink); transform: translateY(-1px); }
+    .btn-opt.ok { background: var(--mint); border-color: var(--mint); color: var(--white); }
+    .btn-opt.no { background: #ffe3ec; border-color: #ff4d88; color: #b8003d; }
+
+    .fb { margin-top: 7px; font-weight: 700; font-size: 0.9rem; min-height: 18px; }
+
+    .drill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      border: 2px solid var(--mint);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .drill-input {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--pink-light);
+      background: var(--pink-soft);
+      width: 205px;
+      outline: none;
+    }
+
+    .drill-input:focus { border-color: var(--pink); background: var(--white); }
+
+    .btn-check {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--pink);
+      color: var(--white);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d95789;
+      transition: transform 0.1s;
+    }
+
+    .btn-check:active { transform: translateY(2px); box-shadow: 0 1px 0 #d95789; }
+
+    /* Matching Game */
+    .match-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+
+    .m-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s;
+    }
+
+    .m-btn.sel { border-color: var(--yellow); background: var(--yellow-soft); }
+    .m-btn.done { border-color: var(--mint); background: var(--mint-soft); color: #0e7c72; cursor: default; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.85rem; }
+      .match-wrap { grid-template-columns: 1fr; }
+      .board-wrapper { grid-template-columns: 20px repeat(8, 34px); grid-template-rows: repeat(8, 34px) 20px; }
+      .square { width: 34px; height: 34px; font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- STICKY NAVIGATION -->
+    <nav class="top-nav">
+      <a class="nav-pill" href="#pieces">1. Las Piezas</a>
+      <a class="nav-pill" href="#board">2. El Tablero</a>
+      <a class="nav-pill" href="#mover">3. Verb MOVER &amp; Actions</a>
+      <a class="nav-pill" href="#games">4. Chess Challenges</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-badge">Harper's Special Spanish Lesson • El Ajedrez (Chess)</div>
+      <h1>♟️ ¡Juguemos al ajedrez! — Spanish Chess Lab</h1>
+      <p>Since you already know how to play chess, let's learn how to name the pieces, explore the board (<em>las casillas</em>), use the verb <strong>mover</strong>, and call out <strong>¡Jaque mate!</strong> in Spanish.</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: THE CHESS PIECES (FLASHCARDS)                  -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="pieces">
+      <div class="module-header">
+        <h2 class="module-title">👑 1. Las piezas de ajedrez (The Chess Pieces)</h2>
+        <span class="badge-pill badge-pink">el (masculine) vs. la (feminine)</span>
+      </div>
+
+      <p><strong>Tap each card to flip it!</strong> Pay close attention to the little gender clue at the top of each card: in Spanish, most chess pieces use <strong>el</strong> (masculine), except <strong>la reina</strong> and <strong>la torre</strong>, which use <strong>la</strong> (feminine).</p>
+
+      <div class="flashcard-grid" id="pieceGrid"></div>
+
+      <div class="box box-mint">
+        <h4>🎨 Colors on the Board</h4>
+        <p style="margin-bottom: 0;">In Spanish, chess sets are split into <strong>las piezas blancas</strong> (the white pieces) and <strong>las piezas negras</strong> (the black pieces). When you talk about one piece, say <em>el caballo blanco</em> (the white knight) or <em>la reina negra</em> (the black queen)!</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: THE BOARD & LAS CASILLAS                       -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="board">
+      <div class="module-header">
+        <h2 class="module-title">🏁 2. El tablero y las casillas (The Board &amp; Squares)</h2>
+        <span class="badge-pill badge-yellow">Interactive Coordinate Explorer</span>
+      </div>
+
+      <p>Click any square (<strong>casilla</strong>) on the board below to see its coordinate, color, and which piece starts there in Spanish! Notice the key vocabulary words:</p>
+
+      <div class="grid-3">
+        <div class="box box-pink">
+          <h4>el tablero</h4>
+          <p style="font-size: 0.94rem;">The chess board</p>
+        </div>
+        <div class="box box-mint">
+          <h4>las casillas</h4>
+          <p style="font-size: 0.94rem;">The squares (<em>casillas blancas / casillas negras</em>)</p>
+        </div>
+        <div class="box box-yellow">
+          <h4>las filas y columnas</h4>
+          <p style="font-size: 0.94rem;">Rows (1–8) and columns/files (a–h)</p>
+        </div>
+      </div>
+
+      <div class="board-container">
+        <div class="board-wrapper" id="chessboard"></div>
+        <div class="board-info">
+          <h4>🕵️‍♀️ Tap a Square (<em>casilla</em>)</h4>
+          <p style="font-size: 0.93rem;">Click any <strong>casilla</strong> on the board to read it aloud in Spanish!</p>
+          <div class="coord-display" id="coordDisplay">Click any casilla on the left!</div>
+          <p id="pieceDetail" style="font-weight: 700; color: #5c4000; font-size: 0.95rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: VERB MOVER & KEY GAME ACTIONS                  -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="mover">
+      <div class="module-header">
+        <h2 class="module-title">⚡ 3. Verb MOVER &amp; Chess Action Phrases</h2>
+        <span class="badge-pill badge-mint">Change: o → ue / u → ue</span>
+      </div>
+
+      <p>The verb <strong>mover</strong> (to move) has regular present-tense endings, but its stem changes from <strong>o → ue</strong>  in all the singular forms and in ellos/ellas/ustedes—with no stem change in nosotros!.</p>
+
+      <table class="yellow-th">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th><strong>mover</strong> (to move)</th>
+            <th>Example Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>yo</strong></td><td>m<span class="ending-highlight">ue</span>vo</td><td><em>Yo muevo el peón.</em> (I move the pawn.)</td></tr>
+          <tr><td><strong>tú</strong></td><td>m<span class="ending-highlight">ue</span>ves</td><td><em>¿Tú mueves la torre?</em> (Are you moving the rook?)</td></tr>
+          <tr><td><strong>él / ella / usted</strong></td><td>m<span class="ending-highlight">ue</span>ve</td><td><em>Ella mueve el alfil.</em> (She moves the bishop.)</td></tr>
+          <tr><td><strong>nosotros / -as</strong></td><td>m<strong>o</strong>vemos *(there is no stem change!)*</td><td><em>Nosotros movemos las piezas.</em> (We move the pieces.)</td></tr>
+          <tr><td><strong>ellos / ellas / ustedes</strong></td><td>m<span class="ending-highlight">ue</span>ven</td><td><em>Ellos mueven el caballo.</em> (They move the knight.)</td></tr>
+        </tbody>
+      </table>
+
+      <p>The verb <strong>jugar</strong> (to play) has regular present-tense endings, but its stem changes from <strong>u → ue</strong>  in all the singular forms and in ellos/ellas/ustedes—with no stem change in nosotros. Also, when we say "to play chess" in Spanish, we use jugar al ajedrez.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th><strong>jugar</strong> (to play)</th>
+            <th>Example Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>yo</strong></td><td>j<span class="ending-highlight">ue</span>go</td><td><em>Yo juego al ajedrez todos los días.</em> (I play chess every day.)</td></tr>
+          <tr><td><strong>tú</strong></td><td>j<span class="ending-highlight">ue</span>gas</td><td><em>¿Tú juegas al ajedrez con tu familia?</em> (Do you play chess with your family?)</td></tr>
+          <tr><td><strong>él / ella / usted</strong></td><td>j<span class="ending-highlight">ue</span>ga</td><td><em>Harper juega muy bien al ajedrez.</em> (Harper plays chess very well.)</td></tr>
+          <tr><td><strong>nosotros / -as</strong></td><td>j<strong>u</strong>gamos *(there is no stem change!)*</td><td><em>Nosotros jugamos al ajedrez en clase.</em> (We play chess in class.)</td></tr>
+          <tr><td><strong>ellos / ellas / ustedes</strong></td><td>j<span class="ending-highlight">ue</span>gan</td><td><em>Ellos juegan al ajedrez en el parque.</em> (They play chess in the park.)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="box box-pink">
+          <h4>⚔️ Key Action Verbs</h4>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.96rem;">
+            <li><strong>capturar / comer</strong> — to capture / take a piece</li>
+            <li><strong>atacar</strong> — to attack</li>
+            <li><strong>defender</strong> — to defend / protect</li>
+            <li><strong>enrocar / el enroque</strong> — to castle / castling</li>
+            <li><strong>jugar al ajedrez</strong> — to play chess</li>
+          </ul>
+        </div>
+        <div class="box box-mint">
+          <h4>💬 Phrases to Use During a Match</h4>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.96rem;">
+            <li><strong>¡Te toca a ti!</strong> — It's your turn!</li>
+            <li><strong>¡Me toca a mí!</strong> — It's my turn!</li>
+            <li><strong>¡Jaque!</strong> — Check!</li>
+            <li><strong>¡Jaque mate!</strong> — Checkmate!</li>
+            <li><strong>Buena jugada.</strong> — Good move.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: INTERACTIVE CHESS CHALLENGES                   -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="games">
+      <div class="module-header">
+        <h2 class="module-title">🎮 4. Interactive Chess Challenges for Harper</h2>
+        <span class="badge-pill badge-pink">Riddles • Conjugation • Match Game</span>
+      </div>
+
+      <!-- PART A: RIDDLES -->
+      <div class="exercise-panel" style="margin-top: 0;">
+        <div class="ex-header">🕵️‍♀️ Part A: "Adivina la pieza" (Guess the Piece!)</div>
+
+        <div class="quiz-item" id="riddle1">
+          <div class="q-text">1. Clue: "I jump in an L-shape and I am masculine (<em>el</em>)." Which piece am I?</div>
+          <div class="opts">
+            <button class="btn-opt" onclick="pickOpt('riddle1', this, false)">la torre</button>
+            <button class="btn-opt" onclick="pickOpt('riddle1', this, true)">el caballo</button>
+            <button class="btn-opt" onclick="pickOpt('riddle1', this, false)">el alfil</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+
+        <div class="quiz-item" id="riddle2">
+          <div class="q-text">2. Clue: "I move diagonally across the <em>casillas</em> of the same color." Which piece am I?</div>
+          <div class="opts">
+            <button class="btn-opt" onclick="pickOpt('riddle2', this, true)">el alfil</button>
+            <button class="btn-opt" onclick="pickOpt('riddle2', this, false)">el rey</button>
+            <button class="btn-opt" onclick="pickOpt('riddle2', this, false)">el peón</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+
+        <div class="quiz-item" id="riddle3">
+          <div class="q-text">3. Clue: "I am the most powerful piece on <em>el tablero</em>, and I am feminine (<em>la</em>)." Which piece am I?</div>
+          <div class="opts">
+            <button class="btn-opt" onclick="pickOpt('riddle3', this, false)">la torre</button>
+            <button class="btn-opt" onclick="pickOpt('riddle3', this, false)">el rey</button>
+            <button class="btn-opt" onclick="pickOpt('riddle3', this, true)">la reina</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- PART B: MOVER DRILL -->
+      <div class="exercise-panel">
+        <div class="ex-header">✍️ Part B: Type the Correct Form of <em>mover</em> (o → ue)</div>
+
+        <div class="drill-row">
+          <div><strong>1.</strong> "I move the queen" → <em>Yo ______ la reina.</em></div>
+          <div><input class="drill-input" id="dm1" type="text" placeholder="yo form of mover" /> <button class="btn-check" onclick="checkDrill('dm1', ['muevo'], 'fbm1', 'mover')">Check</button></div>
+          <div class="fb" id="fbm1"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>2.</strong> "She moves the rook" → <em>Ella ______ la torre.</em></div>
+          <div><input class="drill-input" id="dm2" type="text" placeholder="ella form of mover" /> <button class="btn-check" onclick="checkDrill('dm2', ['mueve'], 'fbm2', 'mover')">Check</button></div>
+          <div class="fb" id="fbm2"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>3.</strong> No stem change for nosotros! "We move the pawn" → <em>Nosotros ______ el peón.</em></div>
+          <div><input class="drill-input" id="dm3" type="text" placeholder="careful: nosotros!" /> <button class="btn-check" onclick="checkDrill('dm3', ['movemos'], 'fbm3', 'mover')">Check</button></div>
+          <div class="fb" id="fbm3"></div>
+        </div>
+      </div>
+
+      <!-- PART C: JUGAR DRILL -->
+      <div class="exercise-panel">
+        <div class="ex-header">✍️ Part C: Type the Correct Form of <em>jugar</em> (u → ue)</div>
+
+        <div class="drill-row">
+          <div><strong>1.</strong> "I play chess" → <em>Yo ______ al ajedrez.</em></div>
+          <div><input class="drill-input" id="dj1" type="text" placeholder="yo form of jugar" /> <button class="btn-check" onclick="checkDrill('dj1', ['juego'], 'fbj1', 'jugar')">Check</button></div>
+          <div class="fb" id="fbj1"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>2.</strong> "She plays chess with her family" → <em>Ella ______ al ajedrez con su familia.</em></div>
+          <div><input class="drill-input" id="dj2" type="text" placeholder="ella form of jugar" /> <button class="btn-check" onclick="checkDrill('dj2', ['juega'], 'fbj2', 'jugar')">Check</button></div>
+          <div class="fb" id="fbj2"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>3.</strong> No stem change for nosotros! "We play chess in class" → <em>Nosotros ______ al ajedrez en clase.</em></div>
+          <div><input class="drill-input" id="dj3" type="text" placeholder="careful: nosotros!" /> <button class="btn-check" onclick="checkDrill('dj3', ['jugamos'], 'fbj3', 'jugar')">Check</button></div>
+          <div class="fb" id="fbj3"></div>
+        </div>
+      </div>
+
+      <!-- PART D: MATCH GAME -->
+      <div class="exercise-panel">
+        <div class="ex-header">🧩 Part D: Match the Spanish Chess Words!</div>
+        <div class="match-wrap">
+          <div class="match-col" id="lColC">
+            <button class="m-btn" data-p="1" onclick="selMC(this, 'l')">la reina</button>
+            <button class="m-btn" data-p="2" onclick="selMC(this, 'l')">las casillas</button>
+            <button class="m-btn" data-p="3" onclick="selMC(this, 'l')">¡Te toca a ti!</button>
+            <button class="m-btn" data-p="4" onclick="selMC(this, 'l')">el alfil</button>
+            <button class="m-btn" data-p="5" onclick="selMC(this, 'l')">¡Jaque mate!</button>
+          </div>
+          <div class="match-col" id="rColC">
+            <button class="m-btn" data-p="4" onclick="selMC(this, 'r')">the bishop</button>
+            <button class="m-btn" data-p="5" onclick="selMC(this, 'r')">Checkmate!</button>
+            <button class="m-btn" data-p="1" onclick="selMC(this, 'r')">the queen</button>
+            <button class="m-btn" data-p="3" onclick="selMC(this, 'r')">It's your turn!</button>
+            <button class="m-btn" data-p="2" onclick="selMC(this, 'r')">the squares</button>
+          </div>
+        </div>
+        <div class="fb" id="mFbC" style="text-align: center; margin-top: 12px; font-size: 1.05rem;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 1. Flashcards Data (using ONLY "la reina" and "las casillas")
+    const pieces = [
+      { glyph: '♔', tag: 'el • Masc.', fem: false, es: 'el rey', en: 'the king', note: 'Moves 1 casilla in any direction.' },
+      { glyph: '♕', tag: 'la • Fem.', fem: true, es: 'la reina', en: 'the queen', note: 'Most powerful piece on el tablero.' },
+      { glyph: '♖', tag: 'la • Fem.', fem: true, es: 'la torre', en: 'the rook', note: 'Moves straight in filas and columnas.' },
+      { glyph: '♗', tag: 'el • Masc.', fem: false, es: 'el alfil', en: 'the bishop', note: 'Moves diagonally on las casillas.' },
+      { glyph: '♘', tag: 'el • Masc.', fem: false, es: 'el caballo', en: 'the knight', note: 'Jumps over pieces in an L-shape.' },
+      { glyph: '♙', tag: 'el • Masc.', fem: false, es: 'el peón', en: 'the pawn', note: 'Moves forward, captures diagonally.' }
+    ];
+
+    const pGrid = document.getElementById('pieceGrid');
+    pieces.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'flashcard';
+      card.onclick = () => card.classList.toggle('flipped');
+      card.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="fc-front">
+            <span class="fc-rule-tag ${item.fem ? 'fem' : ''}">${item.tag}</span>
+            <div class="chess-glyph">${item.glyph}</div>
+            <div class="fc-word">${item.es}</div>
+            <div class="fc-hint">Tap to flip ↻</div>
+          </div>
+          <div class="fc-back">
+            <div class="chess-glyph" style="font-size: 2.2rem;">${item.glyph}</div>
+            <div class="fc-en">${item.en}</div>
+            <div class="fc-sound">${item.note}</div>
+          </div>
+        </div>
+      `;
+      pGrid.appendChild(card);
+    });
+
+    // 2. Interactive Starting Chessboard
+    const startMap = {
+      '8': ['♜','♞','♝','♛','♚','♝','♞','♜'],
+      '7': ['♟','♟','♟','♟','♟','♟','♟','♟'],
+      '2': ['♙','♙','♙','♙','♙','♙','♙','♙'],
+      '1': ['♖','♘','♗','♕','♔','♗','♘','♖']
+    };
+
+    const pieceNames = {
+      '♔': 'el rey blanco (the white king)',
+      '♕': 'la reina blanca (the white queen)',
+      '♖': 'la torre blanca (the white rook)',
+      '♗': 'el alfil blanco (the white bishop)',
+      '♘': 'el caballo blanco (the white knight)',
+      '♙': 'el peón blanco (the white pawn)',
+      '♚': 'el rey negro (the black king)',
+      '♛': 'la reina negra (the black queen)',
+      '♜': 'la torre negra (the black rook)',
+      '♝': 'el alfil negro (the black bishop)',
+      '♞': 'el caballo negro (the black knight)',
+      '♟': 'el peón negro (the black pawn)'
+    };
+
+    const files = ['a','b','c','d','e','f','g','h'];
+    const boardEl = document.getElementById('chessboard');
+    let activeSq = null;
+
+    for (let r = 8; r >= 1; r--) {
+      const rankLabel = document.createElement('div');
+      rankLabel.className = 'coord-cell';
+      rankLabel.textContent = r;
+      boardEl.appendChild(rankLabel);
+
+      for (let f = 0; f < 8; f++) {
+        const sq = document.createElement('div');
+        const isLight = (r + f) % 2 === 1;
+        sq.className = `square ${isLight ? 'light' : 'dark'}`;
+        const glyph = startMap[r] ? startMap[r][f] : '';
+        sq.textContent = glyph;
+
+        sq.onclick = () => {
+          if (activeSq) activeSq.classList.remove('active-sq');
+          sq.classList.add('active-sq');
+          activeSq = sq;
+          const coord = `${files[f]}${r}`;
+          const colorEs = isLight ? 'casilla blanca' : 'casilla negra';
+          document.getElementById('coordDisplay').textContent = `Casilla ${coord} (${colorEs})`;
+          document.getElementById('pieceDetail').textContent = glyph
+            ? `Here starts: ${pieceNames[glyph]}.`
+            : `This is an empty ${colorEs} (una casilla vacía).`;
+        };
+        boardEl.appendChild(sq);
+      }
+    }
+
+    // Bottom corner + file labels
+    const corner = document.createElement('div');
+    corner.className = 'coord-cell';
+    boardEl.appendChild(corner);
+    files.forEach(fl => {
+      const cell = document.createElement('div');
+      cell.className = 'coord-cell';
+      cell.textContent = fl;
+      boardEl.appendChild(cell);
+    });
+
+    // 3. Quiz Helper
+    function pickOpt(id, btn, ok) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('.btn-opt').forEach(b => b.classList.remove('ok', 'no'));
+      const fb = box.querySelector('.fb');
+      if (ok) {
+        btn.classList.add('ok');
+        fb.textContent = '🌟 ¡Excelente jugada! Correct!';
+        fb.style.color = '#0e7c72';
+      } else {
+        btn.classList.add('no');
+        fb.textContent = '🤔 Try again! Check the flashcards above.';
+        fb.style.color = '#b8003d';
+      }
+    }
+
+    // 4. Drill Helper with Enter-Key Support
+    const drillOrder = ['dm1', 'dm2', 'dm3', 'dj1', 'dj2', 'dj3'];
+    function checkDrill(inputId, validAnswers, fbId, verb) {
+      const val = document.getElementById(inputId).value.trim().toLowerCase();
+      const fb = document.getElementById(fbId);
+      if (validAnswers.includes(val)) {
+        fb.textContent = '✅ ¡Muy bien!';
+        fb.style.color = '#0e7c72';
+        const idx = drillOrder.indexOf(inputId);
+        if (idx >= 0 && idx < drillOrder.length - 1) {
+          setTimeout(() => document.getElementById(drillOrder[idx + 1]).focus(), 200);
+        }
+      } else {
+        fb.textContent = verb === 'jugar'
+          ? '💡 Remember: jugar has a u → ue stem change, with no change for nosotros!'
+          : '💡 Remember: mover has an o → ue stem change, with no change for nosotros!';
+        fb.style.color = '#b8003d';
+      }
+    }
+
+    document.querySelectorAll('.drill-input').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const btn = inp.parentElement.querySelector('.btn-check');
+          if (btn) btn.click();
+        }
+      });
+    });
+
+    // 5. Match Game Helper
+    let sLC = null, sRC = null, doneC = 0;
+    function selMC(btn, side) {
+      if (btn.classList.contains('done')) return;
+      if (side === 'l') {
+        document.querySelectorAll('#lColC .m-btn').forEach(b => b.classList.remove('sel'));
+        sLC = btn;
+      } else {
+        document.querySelectorAll('#rColC .m-btn').forEach(b => b.classList.remove('sel'));
+        sRC = btn;
+      }
+      btn.classList.add('sel');
+
+      if (sLC && sRC) {
+        const fb = document.getElementById('mFbC');
+        if (sLC.dataset.p === sRC.dataset.p) {
+          sLC.classList.remove('sel'); sRC.classList.remove('sel');
+          sLC.classList.add('done'); sRC.classList.add('done');
+          doneC++;
+          fb.textContent = doneC === 5
+            ? '🏆 ¡Jaque mate! You matched every Spanish chess word!'
+            : '✨ ¡Buena jugada! Keep matching!';
+          fb.style.color = '#0e7c72';
+        } else {
+          fb.textContent = '🤔 Not a match—try another pair!';
+          fb.style.color = '#b8003d';
+          const a = sLC, b = sRC;
+          setTimeout(() => { a.classList.remove('sel'); b.classList.remove('sel'); }, 450);
+        }
+        sLC = null; sRC = null;
+      }
+    }
+  </script>
+</body>
+</html>
