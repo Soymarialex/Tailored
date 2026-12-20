@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primera Clase de Español — Qualeek (Fusion)</title>
+
+  <!-- Google Fonts: Fredoka (Headings/Buttons) & Quicksand (Body Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFEBF2',
+            mint: '#2EC4B6',
+            sunyellow: '#FF9F1C',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            fredoka: ['"Fredoka"', 'sans-serif'],
+            quicksand: ['"Quicksand"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFEBF2;
+      color: #121118;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading, button {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+
+    .soft-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(255, 121, 172, 0.14), 0 4px 10px -2px rgba(18, 17, 24, 0.04);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header & Mode Switcher -->
+  <header class="bg-white/95 backdrop-blur-sm border-b-4 border-lightpink sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="inline-block bg-softpink text-flamingo text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+            50-Min Trial • Qualeek S.
+          </span>
+          <a href="https://soymarialex.github.io/a1/lesson1IntroductiontotheSpanishLanguage/paginaprincipal.html" target="_blank" rel="noopener noreferrer"
+             class="text-xs font-semibold text-eerie/70 hover:text-flamingo underline">
+            Source 1: Lesson 1 Intro ↗
+          </a>
+          <a href="https://soymarialex.github.io/aprendo/MiPrimeraClaseDeEspa_ol.html" target="_blank" rel="noopener noreferrer"
+             class="text-xs font-semibold text-eerie/70 hover:text-flamingo underline">
+            Source 2: Mi Primera Clase ↗
+          </a>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-eerie leading-tight">
+          Primera Clase de Español — María C.
+        </h1>
+      </div>
+
+      <!-- Score / Completion Counter -->
+      <div class="flex items-center gap-3 bg-softpink px-4 py-2 rounded-2xl border border-lightpink self-start lg:self-auto">
+        <div class="text-sm font-semibold text-eerie">
+          Activities Done: <span id="score-text" class="text-flamingo font-bold">0 / 6</span>
+        </div>
+        <div class="w-28 h-3 bg-white rounded-full overflow-hidden border border-lightpink">
+          <div id="score-bar" class="h-full bg-mint transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Switcher Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 flex flex-wrap gap-2" aria-label="Lesson Modules">
+      <button onclick="switchMode('unified')" id="mode-unified"
+              class="mode-btn px-4 py-2 rounded-full text-sm font-bold bg-flamingo text-white shadow-sm transition-all">
+        ✨ Unified 50-Min Class
+      </button>
+      <button onclick="switchMode('intro')" id="mode-intro"
+              class="mode-btn px-4 py-2 rounded-full text-sm font-bold bg-white text-eerie border border-lightpink hover:bg-softpink transition-all">
+        📘 Lesson 1: Intro
+      </button>
+      <button onclick="switchMode('primera')" id="mode-primera"
+              class="mode-btn px-4 py-2 rounded-full text-sm font-bold bg-white text-eerie border border-lightpink hover:bg-softpink transition-all">
+        💬 Mi Primera Clase
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- =========================================================
+         MODULE A: LESSON 1 — INTRODUCTION TO THE SPANISH LANGUAGE
+         (Shown in 'unified' and 'intro' modes)
+    ========================================================== -->
+    <div id="module-intro" class="module-block space-y-8">
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Module 1 • ~12–15 min</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1">
+              Welcome to Your Spanish Class — Introduction to the Spanish Language
+            </h2>
+          </div>
+          <a href="https://soymarialex.github.io/a1/lesson1IntroductiontotheSpanishLanguage/paginaprincipal.html" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-full bg-softpink text-flamingo font-bold text-xs hover:bg-lightpink/40 transition-colors">
+            Open Original Page ↗
+          </a>
+        </div>
+
+        <!-- Quick Intro Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <div class="text-2xl mb-1">🌎</div>
+            <h3 class="font-bold text-lg text-eerie">Global &amp; Practical</h3>
+            <p class="text-sm text-eerie/80 font-medium mt-1">
+              Spoken across 20+ countries—great for travel, everyday life, and work. Friendly Latin American <span class="font-bold text-flamingo">tú</span> focus.
+            </p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <div class="text-2xl mb-1">🔤</div>
+            <h3 class="font-bold text-lg text-eerie">Clear Pronunciation</h3>
+            <p class="text-sm text-eerie/80 font-medium mt-1">
+              Spanish is very phonetic: once you learn the 5 vowels (<span class="font-bold">a, e, i, o, u</span>), reading gets much easier.
+            </p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <div class="text-2xl mb-1">🧭</div>
+            <h3 class="font-bold text-lg text-eerie">Find Your Spanish Class Here</h3>
+            <p class="text-sm text-eerie/80 font-medium mt-1">
+              Start with low-pressure survival chunks first; no heavy grammar charts on Day 1.
+            </p>
+          </div>
+        </div>
+
+        <!-- Actividades / Test Your Memory (Matching Game) -->
+        <div class="bg-softpink/40 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-lightpink">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-bold text-eerie">Actividades • Test Your Memory (Matching Game)</h3>
+              <p class="text-sm text-eerie/75 font-medium">
+                Match each Spanish starter item on the left with its English meaning on the right.
+              </p>
+            </div>
+            <button onclick="resetMatch('introMatch')" class="px-4 py-2 rounded-full bg-white text-eerie border border-lightpink text-sm font-semibold hover:bg-softpink">
+              ↺ Reset
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="introMatch-left" class="space-y-3"></div>
+            <div id="introMatch-right" class="space-y-3"></div>
+          </div>
+          <div id="introMatch-feedback" class="mt-4 min-h-[24px] text-center text-sm font-semibold"></div>
+          <div id="introMatch-done" class="hidden mt-4 p-4 rounded-2xl bg-mint/15 border-2 border-mint text-center animate-pop">
+            <p class="font-heading font-bold text-lg text-mint">¡Genial! Memory check complete 🎉</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         MODULE B: MI PRIMERA CLASE DE ESPAÑOL
+         (Shown in 'unified' and 'primera' modes)
+    ========================================================== -->
+    <div id="module-primera" class="module-block space-y-8">
+
+      <!-- 1. Saludos y Despedidas -->
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Mi Primera Clase • Section 1</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1">Saludos y Despedidas (Greetings and Farewells)</h2>
+          </div>
+          <a href="https://soymarialex.github.io/aprendo/MiPrimeraClaseDeEspa_ol.html" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-full bg-softpink text-flamingo font-bold text-xs hover:bg-lightpink/40 transition-colors">
+            Open Original Page ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Hola</p>
+            <p class="text-xs font-semibold text-eerie/80">Hello / Hi</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Buenos días</p>
+            <p class="text-xs font-semibold text-eerie/80">Good morning</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Buenas tardes</p>
+            <p class="text-xs font-semibold text-eerie/80">Good afternoon</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Buenas noches</p>
+            <p class="text-xs font-semibold text-eerie/80">Good evening / night</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Buenas</p>
+            <p class="text-xs font-semibold text-eerie/80">Short casual greeting</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Hasta pronto</p>
+            <p class="text-xs font-semibold text-eerie/80">See you soon</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Hasta luego</p>
+            <p class="text-xs font-semibold text-eerie/80">See you later</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Hasta mañana</p>
+            <p class="text-xs font-semibold text-eerie/80">See you tomorrow</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Nos vemos</p>
+            <p class="text-xs font-semibold text-eerie/80">See you around</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-3.5">
+            <p class="font-heading font-bold text-flamingo text-lg">Adiós / Chao</p>
+            <p class="text-xs font-semibold text-eerie/80">Goodbye / Bye</p>
+          </div>
+        </div>
+
+        <!-- Matching Test: Saludos y Despedidas -->
+        <div class="bg-softpink/40 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-lightpink">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h3 class="text-xl font-bold text-eerie">Matching Test — Saludos y Despedidas</h3>
+            <button onclick="resetMatch('saludosMatch')" class="px-4 py-2 rounded-full bg-white text-eerie border border-lightpink text-sm font-semibold hover:bg-softpink self-start sm:self-auto">
+              ↺ Reset
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="saludosMatch-left" class="space-y-2.5"></div>
+            <div id="saludosMatch-right" class="space-y-2.5"></div>
+          </div>
+          <div id="saludosMatch-feedback" class="mt-3 min-h-[24px] text-center text-sm font-semibold"></div>
+          <div id="saludosMatch-done" class="hidden mt-3 p-3 rounded-2xl bg-mint/15 border-2 border-mint text-center text-mint font-bold animate-pop">
+            ¡Excelente! Saludos &amp; Despedidas matched!
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Frases Clave -->
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Mi Primera Clase • Section 2</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1 mb-6">Frases Clave (Key Phrases)</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-4">
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Por favor</p>
+            <p class="text-xs font-semibold text-eerie/80">Please</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Gracias</p>
+            <p class="text-xs font-semibold text-eerie/80">Thank you</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Disculpe</p>
+            <p class="text-xs font-semibold text-eerie/80">Excuse me <span class="text-[11px] text-eerie/60">(fixed polite phrase)</span></p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Perdón</p>
+            <p class="text-xs font-semibold text-eerie/80">Sorry / Pardon</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Bienvenido</p>
+            <p class="text-xs font-semibold text-eerie/80">Welcome</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Genial</p>
+            <p class="text-xs font-semibold text-eerie/80">Great / Awesome</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">También</p>
+            <p class="text-xs font-semibold text-eerie/80">Also / Me too</p>
+          </div>
+        </div>
+
+        <div class="bg-sunyellow/10 border border-sunyellow/40 rounded-2xl p-3.5 mb-8 text-sm text-eerie/90 font-medium">
+          <span class="font-bold text-sunyellow">Note for Qualeek:</span> Treat <span class="font-bold">Disculpe</span> as a ready-to-use polite phrase—no grammar rules needed here.
+        </div>
+
+        <!-- Matching Test: Frases Clave -->
+        <div class="bg-softpink/40 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-lightpink">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h3 class="text-xl font-bold text-eerie">Matching Test — Frases Clave</h3>
+            <button onclick="resetMatch('claveMatch')" class="px-4 py-2 rounded-full bg-white text-eerie border border-lightpink text-sm font-semibold hover:bg-softpink self-start sm:self-auto">
+              ↺ Reset
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="claveMatch-left" class="space-y-2.5"></div>
+            <div id="claveMatch-right" class="space-y-2.5"></div>
+          </div>
+          <div id="claveMatch-feedback" class="mt-3 min-h-[24px] text-center text-sm font-semibold"></div>
+          <div id="claveMatch-done" class="hidden mt-3 p-3 rounded-2xl bg-mint/15 border-2 border-mint text-center text-mint font-bold animate-pop">
+            ¡Muy bien! Frases Clave matched!
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Para Conocer a Alguien-->
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Mi Primera Clase • Section 3</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1 mb-6">Para Conocer a Alguien (To Get to Know Someone)</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Cómo estás? / Estoy bien</p>
+            <p class="text-xs font-semibold text-eerie/80">How are you? / I'm fine</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Cómo te llamas? / Me llamo...</p>
+            <p class="text-xs font-semibold text-eerie/80">What's your name? / My name is...</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Y tú? / Yo soy...</p>
+            <p class="text-xs font-semibold text-eerie/80">And you? / I am...</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">Mucho gusto / Igualmente</p>
+            <p class="text-xs font-semibold text-eerie/80">Nice to meet you / Likewise</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿De dónde eres? / Soy de...</p>
+            <p class="text-xs font-semibold text-eerie/80">Where are you from? / I'm from...</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿A qué te dedicas?</p>
+            <p class="text-xs font-semibold text-eerie/80">What do you do (for work)?</p>
+          </div>
+        </div>
+
+        <!-- Matching Test: Para Conocer a Alguien -->
+        <div class="bg-softpink/40 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-lightpink">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h3 class="text-xl font-bold text-eerie">Matching Test — Para Conocer a Alguien</h3>
+            <button onclick="resetMatch('conocerMatch')" class="px-4 py-2 rounded-full bg-white text-eerie border border-lightpink text-sm font-semibold hover:bg-softpink self-start sm:self-auto">
+              ↺ Reset
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="conocerMatch-left" class="space-y-2.5"></div>
+            <div id="conocerMatch-right" class="space-y-2.5"></div>
+          </div>
+          <div id="conocerMatch-feedback" class="mt-3 min-h-[24px] text-center text-sm font-semibold"></div>
+          <div id="conocerMatch-done" class="hidden mt-3 p-3 rounded-2xl bg-mint/15 border-2 border-mint text-center text-mint font-bold animate-pop">
+            ¡Fantástico! Introductions matched!
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. En el Aula -->
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Mi Primera Clase • Section 4</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1 mb-6">En el Aula (Classroom Survival)</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">No entiendo</p>
+            <p class="text-xs font-semibold text-eerie/80">I don't understand</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Puedes repetir por favor?</p>
+            <p class="text-xs font-semibold text-eerie/80">Can you repeat please?</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Qué significa LIBRO?</p>
+            <p class="text-xs font-semibold text-eerie/80">What does LIBRO mean?</p>
+          </div>
+          <div class="bg-softpink/60 border-2 border-lightpink rounded-2xl p-4">
+            <p class="font-heading font-bold text-flamingo text-lg">¿Cómo se dice CAT en español?</p>
+            <p class="text-xs font-semibold text-eerie/80">How do you say CAT in Spanish? (gato)</p>
+          </div>
+        </div>
+
+        <!-- Matching Test: En el Aula -->
+        <div class="bg-softpink/40 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-lightpink">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h3 class="text-xl font-bold text-eerie">Matching Test — En el Aula</h3>
+            <button onclick="resetMatch('aulaMatch')" class="px-4 py-2 rounded-full bg-white text-eerie border border-lightpink text-sm font-semibold hover:bg-softpink self-start sm:self-auto">
+              ↺ Reset
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="aulaMatch-left" class="space-y-2.5"></div>
+            <div id="aulaMatch-right" class="space-y-2.5"></div>
+          </div>
+          <div id="aulaMatch-feedback" class="mt-3 min-h-[24px] text-center text-sm font-semibold"></div>
+          <div id="aulaMatch-done" class="hidden mt-3 p-3 rounded-2xl bg-mint/15 border-2 border-mint text-center text-mint font-bold animate-pop">
+            ¡Perfecto! Classroom phrases matched!
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive Dialogues / Elige la respuesta correcta -->
+      <section class="soft-card p-6 sm:p-8 border border-lightpink/70">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-flamingo font-bold text-xs uppercase tracking-wider">Mi Primera Clase • Section 5</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-1">Interactive Dialogues — Elige la respuesta correcta</h2>
+          </div>
+          <button onclick="resetChoiceDialogue()" class="px-4 py-2 rounded-full bg-softpink text-eerie font-semibold text-sm hover:bg-lightpink/40">
+            ↺ Reset Choices
+          </button>
+        </div>
+
+        <div class="space-y-5 max-w-3xl mx-auto">
+          <!-- Turn 1 -->
+          <div class="bg-softpink/40 rounded-2xl p-4 border border-lightpink">
+            <p class="text-xs font-bold text-flamingo uppercase mb-1">María</p>
+            <p class="font-semibold text-eerie mb-3">¡Hola, Qualeek! ¿Cómo estás?</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="pickChoice(1, 'Estoy bien', true, this)" class="choice-1 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Estoy bien</button>
+              <button onclick="pickChoice(1, 'Me llamo Qualeek', false, this)" class="choice-1 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Me llamo Qualeek</button>
+              <button onclick="pickChoice(1, 'Hasta mañana', false, this)" class="choice-1 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Hasta mañana</button>
+            </div>
+          </div>
+
+          <!-- Turn 2 -->
+          <div class="bg-softpink/40 rounded-2xl p-4 border border-lightpink">
+            <p class="text-xs font-bold text-flamingo uppercase mb-1">María</p>
+            <p class="font-semibold text-eerie mb-3">¿Cómo te llamas?</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="pickChoice(2, 'Soy de Venezuela', false, this)" class="choice-2 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Soy de Venezuela</button>
+              <button onclick="pickChoice(2, 'Me llamo Qualeek', true, this)" class="choice-2 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Me llamo Qualeek</button>
+              <button onclick="pickChoice(2, 'Por favor', false, this)" class="choice-2 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Por favor</button>
+            </div>
+          </div>
+
+          <!-- Turn 3 -->
+          <div class="bg-softpink/40 rounded-2xl p-4 border border-lightpink">
+            <p class="text-xs font-bold text-flamingo uppercase mb-1">María</p>
+            <p class="font-semibold text-eerie mb-3">¡Mucho gusto! ¿De dónde eres?</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="pickChoice(3, 'Igualmente', false, this)" class="choice-3 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Igualmente</button>
+              <button onclick="pickChoice(3, 'Soy de...', true, this)" class="choice-3 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">Soy de...</button>
+              <button onclick="pickChoice(3, 'No entiendo', false, this)" class="choice-3 px-4 py-2 rounded-xl bg-white border-2 border-lightpink font-semibold text-sm hover:border-mint">No entiendo</button>
+            </div>
+          </div>
+
+          <!-- Turn 4: Fill-in Check -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-lightpink">
+            <p class="text-xs font-bold text-mint uppercase mb-1">Quick Fill Check</p>
+            <p class="font-semibold text-eerie leading-relaxed">
+              Si no entiendes algo en clase, dices:
+              <select id="fill-aula" onchange="checkFillAula()" class="mx-1 px-3 py-1 rounded-xl border-2 border-lightpink bg-softpink/50 font-heading font-semibold text-eerie">
+                <option value="">-- elige --</option>
+                <option value="No entiendo">No entiendo</option>
+                <option value="Gracias">Gracias</option>
+                <option value="Hasta pronto">Hasta pronto</option>
+              </select>
+            </p>
+          </div>
+        </div>
+
+        <div id="choice-feedback" class="mt-4 min-h-[24px] text-center text-sm font-semibold"></div>
+        <div id="choice-done" class="hidden mt-4 p-5 rounded-2xl bg-gradient-to-r from-flamingo to-sunyellow text-white text-center shadow-lg animate-pop">
+          <p class="font-heading font-bold text-2xl">¡Increíble, Qualeek! 🎉</p>
+          <p class="text-sm sm:text-base font-medium mt-1">You completed the interactive dialogue and classroom check!</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t-2 border-lightpink py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-sm font-medium text-eerie/60">
+      © 2026 Spanish Lessons with María C. • Unified Trial Lesson for Qualeek
+    </div>
+  </footer>
+
+  <script>
+    // Mode switcher: 'unified' | 'intro' | 'primera'
+    function switchMode(mode) {
+      const introEl = document.getElementById('module-intro');
+      const primeraEl = document.getElementById('module-primera');
+
+      if (mode === 'unified') {
+        introEl.classList.remove('hidden');
+        primeraEl.classList.remove('hidden');
+      } else if (mode === 'intro') {
+        introEl.classList.remove('hidden');
+        primeraEl.classList.add('hidden');
+      } else {
+        introEl.classList.add('hidden');
+        primeraEl.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('bg-flamingo', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-eerie', 'border', 'border-lightpink');
+      });
+      const active = document.getElementById(`mode-${mode}`);
+      active.classList.remove('bg-white', 'text-eerie', 'border', 'border-lightpink');
+      active.classList.add('bg-flamingo', 'text-white', 'shadow-sm');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Track 6 activities: 5 matching games + 1 dialogue/fill check
+    const doneMap = {
+      introMatch: false,
+      saludosMatch: false,
+      claveMatch: false,
+      conocerMatch: false,
+      aulaMatch: false,
+      dialogueCheck: false
+    };
+
+    function updateScore() {
+      const total = Object.values(doneMap).filter(Boolean).length;
+      document.getElementById('score-text').textContent = `${total} / 6`;
+      document.getElementById('score-bar').style.width = `${(total / 6) * 100}%`;
+    }
+
+    // Matching game definitions
+    const matchData = {
+      introMatch: [
+        { id: '1', es: 'Hola', en: 'Hello / Hi' },
+        { id: '2', es: '¿Qué tal?', en: 'How is it going?' },
+        { id: '3', es: 'tú', en: 'Friendly "you"' },
+        { id: '4', es: 'Gracias', en: 'Thank you' }
+      ],
+      saludosMatch: [
+        { id: '1', es: 'Buenos días', en: 'Good morning' },
+        { id: '2', es: 'Buenas tardes', en: 'Good afternoon' },
+        { id: '3', es: 'Buenas noches', en: 'Good evening / night' },
+        { id: '4', es: 'Hasta mañana', en: 'See you tomorrow' },
+        { id: '5', es: 'Nos vemos', en: 'See you around' }
+      ],
+      claveMatch: [
+        { id: '1', es: 'Por favor', en: 'Please' },
+        { id: '2', es: 'Disculpe', en: 'Excuse me' },
+        { id: '3', es: 'Perdón', en: 'Sorry / Pardon' },
+        { id: '4', es: 'Bienvenido', en: 'Welcome' },
+        { id: '5', es: 'También', en: 'Also / Me too' }
+      ],
+      conocerMatch: [
+        { id: '1', es: '¿Cómo estás?', en: 'How are you?' },
+        { id: '2', es: 'Me llamo...', en: 'My name is...' },
+        { id: '3', es: '¿Y tú?', en: 'And you?' },
+        { id: '4', es: 'Mucho gusto', en: 'Nice to meet you' },
+        { id: '5', es: '¿De dónde eres?', en: 'Where are you from?' }
+      ],
+      aulaMatch: [
+        { id: '1', es: 'No entiendo', en: "I don't understand" },
+        { id: '2', es: '¿Puedes repetir por favor?', en: 'Can you repeat please?' },
+        { id: '3', es: '¿Qué significa LIBRO?', en: 'What does LIBRO mean?' },
+        { id: '4', es: '¿Cómo se dice CAT en español?', en: 'How do you say CAT in Spanish?' }
+      ]
+    };
+
+    const matchState = {};
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetMatch(key) {
+      matchState[key] = { selected: null, matched: 0 };
+      const left = document.getElementById(`${key}-left`);
+      const right = document.getElementById(`${key}-right`);
+      const feedback = document.getElementById(`${key}-feedback`);
+      const done = document.getElementById(`${key}-done`);
+
+      left.innerHTML = '';
+      right.innerHTML = '';
+      feedback.textContent = '';
+      done.classList.add('hidden');
+
+      shuffle(matchData[key]).forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.es;
+        b.dataset.id = item.id;
+        b.className = 'w-full text-left px-4 py-2.5 rounded-2xl bg-white border-2 border-lightpink font-heading font-semibold text-eerie hover:border-flamingo transition-all';
+        b.onclick = () => selectLeft(key, b);
+        left.appendChild(b);
+      });
+
+      shuffle(matchData[key]).forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.en;
+        b.dataset.id = item.id;
+        b.className = 'w-full text-left px-4 py-2.5 rounded-2xl bg-white border-2 border-lightpink font-semibold text-eerie hover:border-sunyellow transition-all';
+        b.onclick = () => selectRight(key, b);
+        right.appendChild(b);
+      });
+    }
+
+    function selectLeft(key, btn) {
+      if (btn.disabled) return;
+      const left = document.getElementById(`${key}-left`);
+      left.querySelectorAll('button').forEach(b => {
+        if (!b.disabled) {
+          b.classList.remove('border-flamingo', 'bg-softpink', 'ring-2', 'ring-flamingo/30');
+          b.classList.add('border-lightpink', 'bg-white');
+        }
+      });
+      matchState[key].selected = btn;
+      btn.classList.remove('border-lightpink', 'bg-white');
+      btn.classList.add('border-flamingo', 'bg-softpink', 'ring-2', 'ring-flamingo/30');
+    }
+
+    function selectRight(key, btn) {
+      if (btn.disabled) return;
+      const st = matchState[key];
+      const feedback = document.getElementById(`${key}-feedback`);
+
+      if (!st.selected) {
+        feedback.textContent = 'Pick a Spanish phrase on the left first! 👈';
+        feedback.className = 'mt-3 min-h-[24px] text-center text-sm font-semibold text-sunyellow';
+        return;
+      }
+
+      const leftBtn = st.selected;
+      if (leftBtn.dataset.id === btn.dataset.id) {
+        [leftBtn, btn].forEach(el => {
+          el.disabled = true;
+          el.className = 'w-full text-left px-4 py-2.5 rounded-2xl bg-mint border-2 border-mint text-white font-semibold cursor-default';
+        });
+        st.selected = null;
+        st.matched++;
+        feedback.textContent = '¡Muy bien! ✨';
+        feedback.className = 'mt-3 min-h-[24px] text-center text-sm font-semibold text-mint';
+
+        if (st.matched === matchData[key].length) {
+          doneMap[key] = true;
+          updateScore();
+          document.getElementById(`${key}-done`).classList.remove('hidden');
+          launchConfetti();
+        }
+      } else {
+        [leftBtn, btn].forEach(el => {
+          el.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+          setTimeout(() => {
+            el.classList.remove('animate-shake', 'border-red-400', 'bg-red-50');
+            if (!el.disabled) {
+              el.classList.remove('border-flamingo', 'bg-softpink', 'ring-2', 'ring-flamingo/30');
+              el.classList.add('border-lightpink', 'bg-white');
+            }
+          }, 420);
+        });
+        st.selected = null;
+        feedback.textContent = 'Try another pair! 💪';
+        feedback.className = 'mt-3 min-h-[24px] text-center text-sm font-semibold text-flamingo';
+      }
+    }
+
+    // Dialogue choice logic
+    const choiceCorrect = { 1: false, 2: false, 3: false };
+
+    function pickChoice(turn, label, isCorrect, btn) {
+      document.querySelectorAll(`.choice-${turn}`).forEach(b => {
+        b.classList.remove('bg-mint', 'text-white', 'border-mint', 'bg-red-50', 'border-red-400', 'animate-shake');
+        b.classList.add('bg-white', 'border-lightpink', 'text-eerie');
+      });
+
+      if (isCorrect) {
+        btn.classList.remove('bg-white', 'border-lightpink', 'text-eerie');
+        btn.classList.add('bg-mint', 'text-white', 'border-mint');
+        choiceCorrect[turn] = true;
+      } else {
+        btn.classList.add('bg-red-50', 'border-red-400', 'animate-shake');
+        choiceCorrect[turn] = false;
+      }
+      evaluateDialogue();
+    }
+
+    function checkFillAula() {
+      const sel = document.getElementById('fill-aula');
+      sel.classList.remove('border-mint', 'bg-mint/15', 'border-red-400', 'bg-red-50');
+      if (sel.value === 'No entiendo') {
+        sel.classList.add('border-mint', 'bg-mint/15');
+      } else if (sel.value !== '') {
+        sel.classList.add('border-red-400', 'bg-red-50');
+      }
+      evaluateDialogue();
+    }
+
+    function evaluateDialogue() {
+      const fillOk = document.getElementById('fill-aula').value === 'No entiendo';
+      const allOk = choiceCorrect[1] && choiceCorrect[2] && choiceCorrect[3] && fillOk;
+      const fb = document.getElementById('choice-feedback');
+      const done = document.getElementById('choice-done');
+
+      if (allOk) {
+        fb.textContent = '¡Perfecto! All dialogue checks complete! 🌟';
+        fb.className = 'mt-4 min-h-[24px] text-center text-sm font-semibold text-mint';
+        done.classList.remove('hidden');
+        if (!doneMap.dialogueCheck) {
+          doneMap.dialogueCheck = true;
+          updateScore();
+          launchConfetti();
+        }
+      } else {
+        done.classList.add('hidden');
+        fb.textContent = 'Complete all 3 turns and the classroom check above.';
+        fb.className = 'mt-4 min-h-[24px] text-center text-sm font-semibold text-eerie/70';
+      }
+    }
+
+    function resetChoiceDialogue() {
+      choiceCorrect[1] = choiceCorrect[2] = choiceCorrect[3] = false;
+      document.querySelectorAll('[class*="choice-"]').forEach(b => {
+        b.className = b.className.replace(/bg-mint|text-white|border-mint|bg-red-50|border-red-400|animate-shake/g, '');
+        b.classList.add('bg-white', 'border-lightpink', 'text-eerie');
+      });
+      const sel = document.getElementById('fill-aula');
+      sel.value = '';
+      sel.classList.remove('border-mint', 'bg-mint/15', 'border-red-400', 'bg-red-50');
+      document.getElementById('choice-feedback').textContent = '';
+      document.getElementById('choice-done').classList.add('hidden');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FF79AC', '#FFB3D1', '#2EC4B6', '#FF9F1C', '#FFFFFF'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 80,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        vy: 2.5 + Math.random() * 3.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        phase: Math.random() * 10
+      }));
+      let f = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x + Math.sin(f * 0.06 + p.phase) * 8, p.y, p.w, p.h);
+          p.y += p.vy;
+        });
+        f++;
+        if (f < 95) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      Object.keys(matchData).forEach(resetMatch);
+      updateScore();
+    });
+  </script>
+</body>
+</html>
