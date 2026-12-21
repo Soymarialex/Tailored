@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harper's Spanish Christmas Lab — ¡Feliz Navidad!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #FF79AC;
+      --pink-light: #FFB3D1;
+      --pink-soft: #FFEBF2;
+      --mint: #2EC4B6;
+      --mint-soft: #E6F8F6;
+      --yellow: #FF9F1C;
+      --yellow-soft: #FFF6E5;
+      --black: #121118;
+      --white: #FFFFFF;
+      --gray-bg: #FAFAFC;
+      --border: #EAE6F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--gray-bg);
+      color: var(--black);
+      line-height: 1.6;
+      padding: 18px 14px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Fixed Music Button */
+    .music-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 100;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      background: var(--white);
+      color: var(--black);
+      border: 3px solid var(--pink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 121, 172, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .music-btn:hover { transform: translateY(-2px); background: var(--pink-soft); }
+    .music-btn.playing {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(46, 196, 182, 0.35);
+    }
+
+    /* Sticky Module Navigation */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+      margin-top: 8px;
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      background: rgba(250, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 12px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      box-shadow: 0 6px 20px rgba(18, 17, 24, 0.06);
+    }
+
+    .nav-pill {
+      font-family: 'Fredoka', sans-serif;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--white);
+      border: 2px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--pink) 0%, #ff93bd 50%, var(--yellow) 100%);
+      color: var(--white);
+      border-radius: 30px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(255, 121, 172, 0.28);
+      margin-bottom: 28px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.26);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; letter-spacing: 0.2px; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 8px; }
+    .hero p { font-size: 1.06rem; font-weight: 600; max-width: 780px; margin: 0 auto; }
+
+    /* Module Sections */
+    .module-card {
+      background: var(--white);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 22px rgba(18, 17, 24, 0.04);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+    .module-title { font-size: 1.65rem; color: var(--black); }
+
+    .badge-pill {
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .badge-pink { background: var(--pink-soft); border: 2px solid var(--pink); color: #9e1b52; }
+    .badge-mint { background: var(--mint-soft); border: 2px solid var(--mint); color: #0c6e64; }
+    .badge-yellow { background: var(--yellow-soft); border: 2px solid var(--yellow); color: #9a5b00; }
+
+    /* Flip Cards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 15px;
+      margin: 16px 0;
+    }
+    .flashcard {
+      perspective: 900px;
+      height: 185px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .fc-front, .fc-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid;
+      box-shadow: 0 4px 10px rgba(18, 17, 24, 0.05);
+    }
+    .fc-front { background: var(--white); border-color: var(--pink-light); }
+    .fc-back { background: var(--mint-soft); border-color: var(--mint); transform: rotateY(180deg); }
+    .fc-emoji { font-size: 3.4rem; line-height: 1.1; margin-bottom: 6px; }
+    .fc-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: #a61c56;
+      margin-bottom: 4px;
+    }
+    .fc-tag.fem { background: var(--yellow-soft); color: #9a5b00; }
+    .fc-tag.pl { background: var(--mint-soft); color: #0c6e64; }
+    .fc-word { font-family: 'Fredoka', sans-serif; font-size: 1.18rem; color: var(--black); }
+    .fc-en { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: #0b6e64; margin-top: 4px; }
+    .fc-hint { font-size: 0.76rem; color: #6c687d; font-weight: 600; margin-top: 4px; }
+
+    /* Matching Game */
+    .match-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .match-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .match-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      background: var(--pink-soft);
+      border: 2px solid var(--pink);
+      color: #9e1b52;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .btn-reset-match {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-reset-match:hover {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+    .match-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .match-group-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .match-group-title.pics { color: #b8326a; }
+    .match-group-title.words { color: #0c6e64; }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .m-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.02rem;
+      min-height: 76px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 2.5px solid var(--pink-light);
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 8px rgba(18, 17, 24, 0.04);
+    }
+    .m-btn.pic-btn {
+      font-size: 2.35rem;
+      line-height: 1;
+    }
+    .m-btn:hover:not(.done) {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      transform: translateY(-1px);
+    }
+    .m-btn.sel {
+      border-color: var(--yellow);
+      background: var(--yellow-soft);
+      transform: scale(1.02);
+    }
+    .m-btn.done {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      color: #0b6e64;
+      cursor: default;
+      box-shadow: none;
+    }
+    .m-btn.wrong {
+      border-color: #ff4d88;
+      background: #ffe3ec;
+      color: #b8003d;
+    }
+
+    /* Drag & Drop Tree Section */
+    .tree-stage {
+      display: grid;
+      grid-template-columns: 200px 1fr 200px;
+      gap: 16px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .ornament-tray {
+      background: var(--pink-soft);
+      border: 2.5px dashed var(--pink);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      min-height: 290px;
+    }
+    .ornament-tray h4 { font-size: 0.96rem; color: #9e1b52; text-align: center; }
+    .ornament-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .ornament {
+      font-size: 2.3rem;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(18, 17, 24, 0.08);
+      transition: transform 0.15s;
+      touch-action: none;
+    }
+    .ornament:active { cursor: grabbing; transform: scale(1.12); }
+
+    .tree-zone {
+      position: relative;
+      background: linear-gradient(180deg, #E6F8F6 0%, #FFF6E5 100%);
+      border: 3px solid var(--mint);
+      border-radius: 26px;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tree-zone svg {
+      height: 92%;
+      width: auto;
+      pointer-events: none;
+    }
+    .placed-ornament {
+      position: absolute;
+      font-size: 2.2rem;
+      cursor: grab;
+      user-select: none;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
+      transform: translate(-50%, -50%);
+      touch-action: none;
+    }
+
+    .tree-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Gender & Number Practice */
+    .gender-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .g-card {
+      background: var(--gray-bg);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .g-word { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; margin: 4px 0 10px; }
+    .g-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .btn-mini {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .btn-mini:hover { border-color: var(--pink); }
+    .btn-mini.ok { background: var(--mint); border-color: var(--mint); color: var(--white); }
+    .btn-mini.no { background: #ffe3ec; border-color: #ff4d88; color: #b8003d; }
+
+    /* Verbs Section */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { border: 2px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--pink-soft); font-family: 'Fredoka', sans-serif; }
+    .mint-th th { background: var(--mint-soft); }
+    tr:nth-child(even) td { background: #fcfbfd; }
+    .ending-highlight {
+      background: var(--yellow);
+      color: var(--white);
+      padding: 2px 6px;
+      border-radius: 7px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .exercise-panel {
+      background: var(--gray-bg);
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .ex-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+    .drill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      border: 2px solid var(--mint);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .drill-input {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--pink-light);
+      background: var(--pink-soft);
+      width: 175px;
+      outline: none;
+    }
+    .drill-input:focus { border-color: var(--pink); background: var(--white); }
+
+    .btn-check {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--pink);
+      color: var(--white);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d95789;
+      transition: transform 0.1s;
+    }
+    .btn-check:active { transform: translateY(2px); box-shadow: 0 1px 0 #d95789; }
+
+    .btn-secondary {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--yellow);
+      color: var(--white);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d47f0a;
+    }
+
+    .fb { margin-top: 6px; font-weight: 700; font-size: 0.9rem; min-height: 18px; width: 100%; }
+
+    @media (max-width: 780px) {
+      .tree-stage { grid-template-columns: 1fr; }
+      .ornament-tray { min-height: auto; }
+      .match-wrap { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.95rem; }
+      .music-btn { top: 8px; right: 8px; padding: 7px 12px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Fixed Music Toggle -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <span id="musicIcon">🔇</span> <span id="musicText">Music OFF</span>
+  </button>
+
+  <div class="container">
+    <!-- Sticky Navigation -->
+    <nav class="top-nav">
+      <a class="nav-pill" href="#vocab">1. Vocabulario</a>
+      <a class="nav-pill" href="#matching">2. Matching</a>
+      <a class="nav-pill" href="#tree">3. Decorar el árbol</a>
+      <a class="nav-pill" href="#gender">4. Género y Número</a>
+      <a class="nav-pill" href="#verbs">5. Verbos (abrir / recibir)</a>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero">
+      <div class="hero-badge">Harper's Special Spanish Lesson • La Navidad</div>
+      <h1>🎄 ¡Feliz Navidad! — Spanish Christmas Lab</h1>
+      <p>Let's learn Christmas vocabulary, decorate the tree (<em>decorar el árbol</em>), practice noun gender &amp; number (<em>el / la / los / las</em>), and conjugate <strong>abrir</strong> &amp; <strong>recibir</strong>!</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: VOCABULARY FLIP CARDS                          -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="vocab">
+      <div class="module-header">
+        <h2 class="module-title">🎁 1. Vocabulario Navideño (Flip Cards)</h2>
+        <span class="badge-pill badge-pink">Tap each card to flip!</span>
+      </div>
+      <p>Tap each card to see the English meaning and its article clue (<strong>el / la / los / las</strong>). Repeat the Spanish word out loud!</p>
+      <div class="flashcard-grid" id="cardGrid"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: MATCHING GAME                                  -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="matching">
+      <div class="module-header">
+        <h2 class="module-title">🧩 2. Matching Game (Emparejar)</h2>
+        <span class="badge-pill badge-mint">Match emoji + Spanish!</span>
+      </div>
+      <div class="match-top-bar">
+        <p style="margin: 0;">Match the picture with the correct Spanish word!</p>
+        <div class="match-stats">
+          <span class="match-counter" id="matchCounter">Matches: 0 / 8</span>
+          <button class="btn-reset-match" type="button" onclick="resetMatchGame()">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="match-wrap">
+        <div>
+          <div class="match-group-title pics">Pictures</div>
+          <div class="match-grid" id="mLeft"></div>
+        </div>
+        <div>
+          <div class="match-group-title words">Spanish Words</div>
+          <div class="match-grid" id="mRight"></div>
+        </div>
+      </div>
+      <div class="fb" id="matchFb" style="text-align:center; font-size:1.05rem; margin-top:12px;"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: DRAG & DROP CHRISTMAS TREE                     -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="tree">
+      <div class="module-header">
+        <h2 class="module-title">⭐ 3. ¡A decorar el árbol! (Drag &amp; Drop)</h2>
+        <span class="badge-pill badge-yellow">Drag or tap to decorate</span>
+      </div>
+      <p>Drag the ornaments onto the tree—or say out loud where each one goes: <em>"¡La estrella arriba!"</em>, <em>"El regalo amarillo abajo."</em></p>
+
+      <div class="tree-stage">
+        <div class="ornament-tray">
+          <h4>Adornos (Left)</h4>
+          <div class="ornament-list" id="trayLeft">
+            <div class="ornament" draggable="true" data-label="la estrella">⭐</div>
+            <div class="ornament" draggable="true" data-label="la esfera roja">🔴</div>
+            <div class="ornament" draggable="true" data-label="la esfera dorada">🟡</div>
+            <div class="ornament" draggable="true" data-label="la esfera azul">🔵</div>
+            <div class="ornament" draggable="true" data-label="el caramelo">🍬</div>
+          </div>
+        </div>
+
+        <div class="tree-zone" id="treeZone">
+          <!-- Cute vector Christmas tree -->
+          <svg viewBox="0 0 260 320" aria-label="Christmas Tree">
+            <rect x="112" y="258" width="36" height="44" rx="6" fill="#8B5A2B"/>
+            <polygon points="130,22 65,112 195,112" fill="#2EC4B6" stroke="#1d9a8e" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="130,78 48,185 212,185" fill="#26b3a5" stroke="#1d9a8e" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="130,145 28,262 232,262" fill="#209e92" stroke="#167c72" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="ornament-tray">
+          <h4>Regalos y más (Right)</h4>
+          <div class="ornament-list" id="trayRight">
+            <div class="ornament" draggable="true" data-label="el regalo">🎁</div>
+            <div class="ornament" draggable="true" data-label="la campana">🔔</div>
+            <div class="ornament" draggable="true" data-label="el lazo">🎀</div>
+            <div class="ornament" draggable="true" data-label="las luces">✨</div>
+            <div class="ornament" draggable="true" data-label="el muñeco de nieve">⛄</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-controls">
+        <span id="treePhrase" style="font-family:'Fredoka',sans-serif; color:#0c6e64; align-self:center;">Tip: Drag an ornament onto the tree!</span>
+        <button class="btn-secondary" onclick="clearTree()">🔄 Reset Tree</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: GENDER & NUMBER PRACTICE                       -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="gender">
+      <div class="module-header">
+        <h2 class="module-title">🕵️‍♀️ 4. Género y Número (el / la / los / las)</h2>
+        <span class="badge-pill badge-pink">Singular vs. Plural</span>
+      </div>
+      <p>Choose the correct article for each Christmas noun! Remember: <strong>el / la</strong> for one (singular) and <strong>los / las</strong> for more than one (plural).</p>
+      <div class="gender-grid" id="genderGrid"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: VERB CONJUGATION (ABRIR & RECIBIR)             -->
+    <!-- ========================================================= -->
+    <section class="module-card" id="verbs">
+      <div class="module-header">
+        <h2 class="module-title">🎉 5. Verbos Navideños: abrir y recibir</h2>
+        <span class="badge-pill badge-mint">Regular -IR verbs!</span>
+      </div>
+      <p>Both <strong>abrir</strong> (to open) and <strong>recibir</strong> (to receive) are <strong>regular -IR verbs</strong>—they use the exact same endings in the present tense: <strong>-o, -es, -e, -imos, -en</strong>!</p>
+
+      <div class="grid-2">
+        <table>
+          <thead>
+            <tr><th colspan="2">🎁 <strong>abrir</strong> (to open) — <em>abrir los regalos</em></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>yo</strong></td><td>abr<span class="ending-highlight">o</span></td></tr>
+            <tr><td><strong>tú</strong></td><td>abr<span class="ending-highlight">es</span></td></tr>
+            <tr><td><strong>él / ella / usted</strong></td><td>abr<span class="ending-highlight">e</span></td></tr>
+            <tr><td><strong>nosotros / -as</strong></td><td>abr<span class="ending-highlight">imos</span></td></tr>
+            <tr><td><strong>ellos / ellas / ustedes</strong></td><td>abr<span class="ending-highlight">en</span></td></tr>
+          </tbody>
+        </table>
+
+        <table class="mint-th">
+          <thead>
+            <tr><th colspan="2">✨ <strong>recibir</strong> (to receive) — <em>recibir regalos</em></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>yo</strong></td><td>recib<span class="ending-highlight">o</span></td></tr>
+            <tr><td><strong>tú</strong></td><td>recib<span class="ending-highlight">es</span></td></tr>
+            <tr><td><strong>él / ella / usted</strong></td><td>recib<span class="ending-highlight">e</span></td></tr>
+            <tr><td><strong>nosotros / -as</strong></td><td>recib<span class="ending-highlight">imos</span></td></tr>
+            <tr><td><strong>ellos / ellas / ustedes</strong></td><td>recib<span class="ending-highlight">en</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exercise-panel">
+        <div class="ex-header">✍️ Practice: Type the Correct Form of <em>abrir</em> or <em>recibir</em></div>
+
+        <div class="drill-row">
+          <div><strong>1.</strong> (abrir) "I open the gifts" → <em>Yo ______ los regalos.</em></div>
+          <div><input class="drill-input" id="vx1" type="text" placeholder="yo form of abrir" /> <button class="btn-check" onclick="checkVerb('vx1','abro','vfb1')">Check</button></div>
+          <div class="fb" id="vfb1"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>2.</strong> (recibir) "She receives a star" → <em>Ella ______ una estrella.</em></div>
+          <div><input class="drill-input" id="vx2" type="text" placeholder="ella form of recibir" /> <button class="btn-check" onclick="checkVerb('vx2','recibe','vfb2')">Check</button></div>
+          <div class="fb" id="vfb2"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>3.</strong> (abrir) "We open the gifts" → <em>Nosotros ______ los regalos.</em></div>
+          <div><input class="drill-input" id="vx3" type="text" placeholder="nosotros form of abrir" /> <button class="btn-check" onclick="checkVerb('vx3','abrimos','vfb3')">Check</button></div>
+          <div class="fb" id="vfb3"></div>
+        </div>
+
+        <div class="drill-row">
+          <div><strong>4.</strong> (recibir) "They receive gifts" → <em>Ellos ______ regalos.</em></div>
+          <div><input class="drill-input" id="vx4" type="text" placeholder="ellos form of recibir" /> <button class="btn-check" onclick="checkVerb('vx4','reciben','vfb4')">Check</button></div>
+          <div class="fb" id="vfb4"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===== 1. SNOWFALL ANIMATION =====
+    const snowCanvas = document.getElementById('snowCanvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 42; i++) {
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 3.5 + 1.5,
+        d: Math.random() * 0.8 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = 'rgba(255, 179, 209, 0.55)';
+      sCtx.beginPath();
+      for (const f of flakes) {
+        sCtx.moveTo(f.x, f.y);
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      sCtx.fill();
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.015) * 0.35;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // ===== 2. WEB AUDIO MUSIC BOX (JINGLE BELLS) =====
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    const melody = [
+      [659, 0.28], [659, 0.28], [659, 0.52],
+      [659, 0.28], [659, 0.28], [659, 0.52],
+      [659, 0.28], [784, 0.28], [523, 0.35], [587, 0.22], [659, 0.72],
+      [698, 0.28], [698, 0.28], [698, 0.36], [698, 0.22],
+      [698, 0.28], [659, 0.28], [659, 0.26], [659, 0.22],
+      [659, 0.28], [587, 0.28], [587, 0.28], [659, 0.28], [587, 0.48], [784, 0.52]
+    ];
+    let noteIdx = 0;
+
+    function playNextNote() {
+      if (!musicPlaying) return;
+      const [freq, dur] = melody[noteIdx];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+
+      noteIdx = (noteIdx + 1) % melody.length;
+      melodyTimer = setTimeout(playNextNote, dur * 1000);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      const icon = document.getElementById('musicIcon');
+      const text = document.getElementById('musicText');
+
+      if (!musicPlaying) {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        musicPlaying = true;
+        noteIdx = 0;
+        btn.classList.add('playing');
+        icon.textContent = '🔊';
+        text.textContent = 'Music ON';
+        playNextNote();
+      } else {
+        musicPlaying = false;
+        clearTimeout(melodyTimer);
+        btn.classList.remove('playing');
+        icon.textContent = '🔇';
+        text.textContent = 'Music OFF';
+      }
+    }
+
+    // ===== 3. VOCABULARY FLIP CARDS =====
+    const vocabCards = [
+      { emoji: '🎄', tag: 'el • Masc.', cls: '', es: 'El árbol de Navidad', en: 'Christmas tree' },
+      { emoji: '🎁', tag: 'el • Masc.', cls: '', es: 'El regalo', en: 'Gift / Present' },
+      { emoji: '🎅', tag: 'el • Masc.', cls: '', es: 'Santa / Papá Noel', en: 'Santa Claus' },
+      { emoji: '⭐', tag: 'la • Fem.', cls: 'fem', es: 'La estrella', en: 'Star' },
+      { emoji: '⛄', tag: 'el • Masc.', cls: '', es: 'El muñeco de nieve', en: 'Snowman' },
+      { emoji: '🦌', tag: 'el • Masc.', cls: '', es: 'El reno', en: 'Reindeer' },
+      { emoji: '🛷', tag: 'el • Masc.', cls: '', es: 'El trineo', en: 'Sleigh' },
+      { emoji: '✨', tag: 'las • Pl.', cls: 'pl', es: 'Las luces', en: 'Lights' }
+    ];
+
+    const cardGrid = document.getElementById('cardGrid');
+    if (cardGrid) {
+      vocabCards.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'flashcard';
+        card.onclick = () => card.classList.toggle('flipped');
+        card.innerHTML = `
+          <div class="flashcard-inner">
+            <div class="fc-front">
+              <span class="fc-tag ${item.cls}">${item.tag}</span>
+              <div class="fc-emoji">${item.emoji}</div>
+              <div class="fc-word">${item.es}</div>
+              <div class="fc-hint">Tap to flip ↻</div>
+            </div>
+            <div class="fc-back">
+              <div class="fc-emoji" style="font-size:2.4rem;">${item.emoji}</div>
+              <div class="fc-word">${item.es}</div>
+              <div class="fc-en">${item.en}</div>
+            </div>
+          </div>
+        `;
+        cardGrid.appendChild(card);
+      });
+    }
+
+    // ===== 4. MATCHING GAME (8 PAIRS, 2x2 GRIDS) =====
+    const matchPairs = [
+      { id: '1', emoji: '✨', word: 'Las luces' },
+      { id: '2', emoji: '🎁', word: 'El regalo' },
+      { id: '3', emoji: '🛷', word: 'El trineo' },
+      { id: '4', emoji: '⛄', word: 'El muñeco de nieve' },
+      { id: '5', emoji: '🎄', word: 'El árbol de Navidad' },
+      { id: '6', emoji: '⭐', word: 'La estrella' },
+      { id: '7', emoji: '🎅', word: 'Santa / Papá Noel' },
+      { id: '8', emoji: '🦌', word: 'El reno' }
+    ];
+
+    const picOrder = ['1', '2', '3', '4', '5', '6', '7', '8'];
+    const wordOrder = ['7', '2', '4', '5', '3', '1', '8', '6'];
+
+    let selL = null, selR = null, matchedCount = 0;
+
+    function renderMatchGame() {
+      const leftEl = document.getElementById('mLeft');
+      const rightEl = document.getElementById('mRight');
+      leftEl.innerHTML = '';
+      rightEl.innerHTML = '';
+
+      picOrder.forEach(id => {
+        const pair = matchPairs.find(p => p.id === id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'm-btn pic-btn';
+        btn.dataset.p = pair.id;
+        btn.textContent = pair.emoji;
+        btn.onclick = () => pickMatch(btn, 'l');
+        leftEl.appendChild(btn);
+      });
+
+      wordOrder.forEach(id => {
+        const pair = matchPairs.find(p => p.id === id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'm-btn';
+        btn.dataset.p = pair.id;
+        btn.textContent = pair.word;
+        btn.onclick = () => pickMatch(btn, 'r');
+        rightEl.appendChild(btn);
+      });
+
+      selL = null;
+      selR = null;
+      matchedCount = 0;
+      document.getElementById('matchCounter').textContent = `Matches: 0 / ${matchPairs.length}`;
+      document.getElementById('matchFb').textContent = '';
+    }
+
+    function pickMatch(btn, side) {
+      if (btn.classList.contains('done')) return;
+      if (side === 'l') {
+        document.querySelectorAll('#mLeft .m-btn').forEach(b => b.classList.remove('sel'));
+        selL = btn;
+      } else {
+        document.querySelectorAll('#mRight .m-btn').forEach(b => b.classList.remove('sel'));
+        selR = btn;
+      }
+      btn.classList.add('sel');
+      if (selL && selR) {
+        const fb = document.getElementById('matchFb');
+        if (selL.dataset.p === selR.dataset.p) {
+          selL.classList.remove('sel'); selR.classList.remove('sel');
+          selL.classList.add('done'); selR.classList.add('done');
+          matchedCount++;
+          document.getElementById('matchCounter').textContent = `Matches: ${matchedCount} / ${matchPairs.length}`;
+          fb.textContent = matchedCount === matchPairs.length
+            ? '🎉 ¡Excelente! You matched all 8 Christmas words!'
+            : '⭐ ¡Muy bien! Keep going!';
+          fb.style.color = '#0b6e64';
+          selL = null; selR = null;
+        } else {
+          fb.textContent = '🤔 Try again!';
+          fb.style.color = '#b8003d';
+          const a = selL, b = selR;
+          a.classList.add('wrong'); b.classList.add('wrong');
+          setTimeout(() => {
+            a.classList.remove('sel', 'wrong');
+            b.classList.remove('sel', 'wrong');
+          }, 450);
+          selL = null; selR = null;
+        }
+      }
+    }
+
+    function resetMatchGame() {
+      renderMatchGame();
+    }
+
+    renderMatchGame();
+
+    // ===== 5. DRAG & DROP CHRISTMAS TREE =====
+    const treeZone = document.getElementById('treeZone');
+    let draggedEmoji = null, draggedLabel = null;
+
+    document.querySelectorAll('.ornament').forEach(el => {
+      el.addEventListener('dragstart', e => {
+        draggedEmoji = el.textContent;
+        draggedLabel = el.dataset.label;
+      });
+      // Friendly click/tap fallback
+      el.addEventListener('click', () => {
+        placeOrnament(
+          el.textContent,
+          el.dataset.label,
+          treeZone.clientWidth * (0.35 + Math.random() * 0.3),
+          treeZone.clientHeight * (0.25 + Math.random() * 0.5)
+        );
+      });
+    });
+
+    treeZone.addEventListener('dragover', e => e.preventDefault());
+    treeZone.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!draggedEmoji) return;
+      const rect = treeZone.getBoundingClientRect();
+      placeOrnament(draggedEmoji, draggedLabel, e.clientX - rect.left, e.clientY - rect.top);
+      draggedEmoji = null;
+    });
+
+    function placeOrnament(emoji, label, x, y) {
+      const span = document.createElement('span');
+      span.className = 'placed-ornament';
+      span.textContent = emoji;
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+      span.title = 'Click to remove';
+      span.onclick = () => span.remove();
+      treeZone.appendChild(span);
+      document.getElementById('treePhrase').textContent = `✨ ¡Qué bonito! You added ${label}.`;
+    }
+
+    function clearTree() {
+      treeZone.querySelectorAll('.placed-ornament').forEach(n => n.remove());
+      document.getElementById('treePhrase').textContent = 'Tip: Drag an ornament onto the tree!';
+    }
+
+    // ===== 6. GENDER & NUMBER CARDS =====
+    const genderItems = [
+      { e: '🎁', word: 'regalo', ans: 'el' },
+      { e: '🎁🎁', word: 'regalos', ans: 'los' },
+      { e: '⭐', word: 'estrella', ans: 'la' },
+      { e: '⭐⭐', word: 'estrellas', ans: 'las' },
+      { e: '🎄', word: 'árbol', ans: 'el' },
+      { e: '✨', word: 'luces', ans: 'las' },
+      { e: '🦌', word: 'reno', ans: 'el' },
+      { e: '🦌🦌', word: 'renos', ans: 'los' }
+    ];
+
+    const gGrid = document.getElementById('genderGrid');
+    genderItems.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'g-card';
+      box.innerHTML = `
+        <div style="font-size:2rem;">${item.e}</div>
+        <div class="g-word">____ ${item.word}</div>
+        <div class="g-btns">
+          ${['el','la','los','las'].map(art =>
+            `<button class="btn-mini" onclick="pickGender(this, '${art}', '${item.ans}', 'gfb${idx}')">${art}</button>`
+          ).join('')}
+        </div>
+        <div class="fb" id="gfb${idx}"></div>
+      `;
+      gGrid.appendChild(box);
+    });
+
+    function pickGender(btn, choice, ans, fbId) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.btn-mini').forEach(b => b.classList.remove('ok','no'));
+      const fb = document.getElementById(fbId);
+      if (choice === ans) {
+        btn.classList.add('ok');
+        fb.textContent = '✅ ¡Correcto!';
+        fb.style.color = '#0b6e64';
+      } else {
+        btn.classList.add('no');
+        fb.textContent = 'Try again!';
+        fb.style.color = '#b8003d';
+      }
+    }
+
+    // ===== 7. VERB CONJUGATION DRILL =====
+    function checkVerb(inputId, answer, fbId) {
+      const val = document.getElementById(inputId).value.trim().toLowerCase();
+      const fb = document.getElementById(fbId);
+      if (val === answer) {
+        fb.textContent = '🌟 ¡Perfecto! Great conjugation!';
+        fb.style.color = '#0b6e64';
+      } else {
+        fb.textContent = `💡 Hint: Check the -IR verb ending in the table above!`;
+        fb.style.color = '#b8003d';
+      }
+    }
+
+    document.querySelectorAll('.drill-input').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const btn = inp.parentElement.querySelector('.btn-check');
+          if (btn) btn.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
