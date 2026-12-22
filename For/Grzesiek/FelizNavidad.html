@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas in Spanish & Poland — A1 Lesson for Grzesiek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --flamingo: #FF79AC;
+      --light-pink: #FFB3D1;
+      --soft-pink: #FFEBF2;
+      --mint: #2EC4B6;
+      --sun: #FF9F1C;
+      --ink: #121118;
+      --cloud: #F8F9FA;
+      --white: #FFFFFF;
+      --border: #E5E7EB;
+      --ok-bg: #E6FAF8;
+      --ok-border: #2EC4B6;
+      --bad-bg: #FFF1F5;
+      --bad-border: #FF79AC;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cloud);
+      color: var(--ink);
+      font-family: 'Quicksand', sans-serif;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 8px 0 var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--soft-pink);
+      color: var(--ink);
+    }
+
+    .badge.mint { background: var(--ok-bg); }
+    .badge.sun { background: #FFF5E4; }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', sans-serif;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    h1 { font-size: clamp(1.7rem, 3.5vw, 2.35rem); }
+    h2 { font-size: 1.45rem; }
+    h3 { font-size: 1.1rem; }
+
+    .subtitle {
+      margin: 0;
+      color: #3B3946;
+      font-size: 1rem;
+    }
+
+    section.card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 0 var(--light-pink);
+    }
+
+    .reminder {
+      background: var(--soft-pink);
+      border-left: 6px solid var(--flamingo);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 12px 0 18px;
+      font-size: 0.95rem;
+    }
+
+    .reminder strong { color: var(--ink); }
+
+    /* Vocabulary Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: var(--cloud);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .vocab-es {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .vocab-en { font-size: 0.92rem; color: #3B3946; }
+    .vocab-pl {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #0F766E;
+      font-weight: 600;
+    }
+
+    /* Exercises */
+    .ex-item {
+      background: var(--cloud);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ex-prompt {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Gender & Number noun-first cards (2 per row) */
+    .gender-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .gender-grid { grid-template-columns: 1fr; }
+    }
+
+    .noun-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .noun-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #52505E;
+    }
+
+    .article-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      min-width: 72px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .pill-btn.active-ok {
+      background: var(--mint);
+      box-shadow: 0 3px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active-bad {
+      background: var(--flamingo);
+      box-shadow: 0 3px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .noun-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 18px;
+    }
+
+    input[type="text"] {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .inline-input {
+      width: 175px;
+      min-width: 130px;
+      display: inline-block;
+    }
+
+    input[type="text"].wide { flex: 1; min-width: 240px; }
+
+    button {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    button:active { transform: translateY(2px); }
+
+    .btn-primary { background: var(--flamingo); color: var(--ink); }
+    .btn-ghost { background: var(--white); color: var(--ink); }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .ok { color: #0F766E; }
+    .bad { color: #B91C1C; }
+
+    .ex-item.is-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .ex-item.is-bad { background: var(--bad-bg); border-color: var(--bad-border); }
+
+    /* Matching Game */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .match-board { grid-template-columns: 1fr; }
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+
+    .match-tile {
+      text-align: left;
+      background: var(--cloud);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .match-tile.selected {
+      background: #FFF5E4;
+      box-shadow: 0 0 0 3px var(--sun);
+    }
+
+    .match-tile.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .match-tile.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .score-pill {
+      margin-left: auto;
+      font-family: 'Fredoka', sans-serif;
+      background: var(--soft-pink);
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">A1 Spanish </span>
+        <span class="badge mint">Christmas Lesson</span>
+        <span class="badge sun">Feliz Navidad</span>
+      </div>
+      <h1>Navidad &amp; Wigilia: Christmas in Spanish</h1>
+      <p class="subtitle">
+        Vocabulary, gender &amp; number agreement, regular <strong>-ar</strong> verbs, <em>ser/estar/hay</em>.
+      </p>
+    </header>
+
+    <!-- PART 1: VOCABULARY -->
+    <section class="card" id="vocab">
+      <h2>1. Vocabulary — Christmas &amp; Polish Traditions</h2>
+      <div class="reminder">
+        <strong>Quick reminder:</strong> Spanish nouns have gender (<em>el</em> = masculine, <em>la</em> = feminine) and number (add <em>-s</em> or <em>-es</em> for plural). 
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- PART 2A: GENDER & NUMBER -->
+    <section class="card" id="gender-number">
+      <h2>2. Activities A — Gender &amp; Number Agreement</h2>
+      <div class="reminder">
+        <strong>How to do it:</strong> Click the article button right above each noun (<strong>el / la</strong> for singular, <strong>los / las</strong> for plural). Feedback and the English/Polish translation appear immediately.
+      </div>
+      <div class="gender-grid" id="genderList"></div>
+      <div class="toolbar">
+        <button class="btn-ghost" onclick="resetGender()">Reset</button>
+        <span class="score-pill" id="genderScore">Score: 0 / 8</span>
+      </div>
+    </section>
+
+    <!-- PART 2B: VERB CONJUGATIONS (-AR, SER, ESTAR, HAY) -->
+    <section class="card" id="verbs">
+      <h2>3. Activities B — Verb Conjugations in Context</h2>
+      <div class="reminder">
+        <strong>How to do it:</strong> Type the conjugated verb directly inside the blank and press <strong>Enter</strong> to check it. All verbs here come from your A1 foundation (<em>ser, estar, hay</em>, and regular <strong>-ar</strong> verbs).
+      </div>
+      <div id="verbList"></div>
+      <div class="toolbar">
+        <button class="btn-ghost" onclick="resetInputs('verbList', 'verbScore')">Reset</button>
+        <span class="score-pill" id="verbScore">Score: 0 / 5</span>
+      </div>
+    </section>
+
+    <!-- PART 2C: ENGLISH TO SPANISH SENTENCES -->
+    <section class="card" id="sentences">
+      <h2>4. Activities C — Translate English to Spanish</h2>
+      <div class="reminder">
+        <strong>How to do it:</strong> Translate each sentence into Spanish and press <strong>Enter</strong> to check it. Pay attention to articles, plural endings, numbers, and <em>ser</em> (identity/quality) vs. <em>estar</em> (location/state).
+      </div>
+      <div id="sentenceList"></div>
+      <div class="toolbar">
+        <button class="btn-ghost" onclick="resetInputs('sentenceList', 'sentenceScore')">Reset</button>
+        <span class="score-pill" id="sentenceScore">Score: 0 / 4</span>
+      </div>
+    </section>
+
+    <!-- PART 3: MATCHING GAME -->
+    <section class="card" id="matching">
+      <h2>5. Matching Game — Vocabulary Review</h2>
+      <div class="reminder">
+        <strong>How to do it:</strong> Click one Spanish card on the left and its English/cultural match on the right—matches verify automatically. Press <em>Shuffle Cards</em> to replay.
+      </div>
+      <div class="match-board">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn-primary" onclick="initMatching()">Shuffle Cards</button>
+        <span class="feedback" id="matchStatus"></span>
+        <span class="score-pill" id="matchScore">Matched: 0 / 6</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = [
+      { es: "la Navidad", en: "Christmas", pl: "Polish: Boże Narodzenie" },
+      { es: "la cena de Nochebuena", en: "Christmas Eve dinner", pl: "" },
+      { es: "la torta de amapola", en: "poppy-seed cake", pl: "Polish: makowiec (amapola = mak)" },
+      { es: "la oblea navideña", en: "Christmas wafer", pl: "Polish: opłatek" },
+      { es: "el árbol de Navidad", en: "Christmas tree", pl: "" },
+      { es: "el regalo / los regalos", en: "gift / gifts", pl: "" },
+      { es: "la vela / las velas", en: "candle / candles", pl: "" },
+      { es: "el villancico", en: "Christmas carol", pl: "" },
+      { es: "la nieve", en: "snow", pl: "" },
+      { es: "celebrar / preparar", en: "to celebrate / to prepare", pl: "Regular -ar verbs" },
+      { es: "decorar / visitar", en: "to decorate / to visit", pl: "Regular -ar verbs" },
+      { es: "descansar / cantar", en: "to rest / to sing", pl: "Regular -ar verbs" }
+    ];
+
+    const GENDER_ITEMS = [
+      {
+        numberLabel: "Singular noun",
+        articles: ["el", "la"],
+        noun: "Navidad",
+        answerArticle: "la",
+        translation: "EN: Christmas · PL: Boże Narodzenie",
+        tip: "Navidad is feminine singular → la Navidad."
+      },
+      {
+        numberLabel: "Singular noun",
+        articles: ["el", "la"],
+        noun: "cena de Nochebuena",
+        answerArticle: "la",
+        translation: "EN: Christmas Eve dinner · PL: Wigilia",
+        tip: "Cena is feminine singular → la cena de Nochebuena."
+      },
+      {
+        numberLabel: "Singular noun",
+        articles: ["el", "la"],
+        noun: "árbol de Navidad",
+        answerArticle: "el",
+        translation: "EN: Christmas tree · PL: choinka",
+        tip: "Árbol is masculine singular → el árbol de Navidad."
+      },
+      {
+        numberLabel: "Singular noun",
+        articles: ["el", "la"],
+        noun: "torta de amapola",
+        answerArticle: "la",
+        translation: "EN: the poppy-seed cake · PL: makowiec",
+        tip: "Torta is feminine singular → la torta de amapola."
+      },
+      {
+        numberLabel: "Plural noun",
+        articles: ["los", "las"],
+        noun: "regalos",
+        answerArticle: "los",
+        translation: "EN: the Christmas gifts · PL: prezenty",
+        tip: "Regalos is masculine plural → los regalos."
+      },
+      {
+        numberLabel: "Plural noun",
+        articles: ["los", "las"],
+        noun: "velas",
+        answerArticle: "las",
+        translation: "EN: the candles · PL: świece",
+        tip: "Velas is feminine plural → las velas."
+      },
+      {
+        numberLabel: "Plural noun",
+        articles: ["los", "las"],
+        noun: "villancicos",
+        answerArticle: "los",
+        translation: "EN: the Christmas carols · PL: kolędy",
+        tip: "Villancicos is masculine plural → los villancicos."
+      },
+      {
+        numberLabel: "Singular noun",
+        articles: ["el", "la"],
+        noun: "nieve",
+        answerArticle: "la",
+        translation: "EN: the snow · PL: śnieg",
+        tip: "Nieve is feminine singular → la nieve."
+      }
+    ];
+
+    const VERB_ITEMS = [
+      {
+        before: "1. Nosotros",
+        after: "(celebrar) la navidad en casa.",
+        answers: ["celebramos"],
+        tip: "Nosotros + -ar → celebramos."
+      },
+      {
+        before: "2. Yo",
+        after: "(preparar) una torta de amapola (makowiec).",
+        answers: ["preparo"],
+        tip: "Yo + -ar → preparo."
+      },
+      {
+        before: "3. Ellos",
+        after: "(decorar) el árbol de Navidad.",
+        answers: ["decoran"],
+        tip: "Ellos + -ar → decoran."
+      },
+      {
+        before: "4. ¿Dónde",
+        after: "(estar) los regalos?",
+        answers: ["están", "estan"],
+        tip: "Plural location uses estar → están."
+      },
+      {
+        before: "5. En la mesa",
+        after: "(haber) doce platos.",
+        answers: ["hay"],
+        tip: "Existence uses hay."
+      }
+    ];
+
+    const SENTENCE_ITEMS = [
+      {
+        prompt: "1. The poppy-seed cake is very delicious. (use ser)",
+        answers: ["la torta de amapola es muy rica", "la torta de amapola es muy deliciosa"],
+        tip: "La torta de amapola + es + muy rica/deliciosa."
+      },
+      {
+        prompt: "2. I visit my family on Christmas. (use visitar)",
+        answers: ["yo visito a mi familia en navidad", "visito a mi familia en navidad"],
+        tip: "Visito + a + mi familia + en Navidad."
+      },
+      {
+        prompt: "3. The candles are on the table. (use estar)",
+        answers: ["las velas están en la mesa", "las velas estan en la mesa"],
+        tip: "Las velas + están + en la mesa."
+      },
+      {
+        prompt: "4. We sing Christmas carols on Christmas Eve. (use cantar + villancicos)",
+        answers: [
+          "nosotros cantamos villancicos en nochebuena",
+          "cantamos villancicos en nochebuena",
+          "nosotros cantamos villancicos en la nochebuena",
+          "cantamos villancicos en la nochebuena"
+        ],
+        tip: "Nosotros + cantamos + villancicos + en Nochebuena."
+      }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: 1, es: "la torta de amapola", en: "makowiec (poppy-seed cake)" },
+      { id: 2, es: "la cena de Nochebuena", en: "Wigilia (Christmas Eve dinner)" },
+      { id: 3, es: "la oblea navideña", en: "opłatek (Christmas wafer)" },
+      { id: 4, es: "el villancico", en: "kolęda (Christmas carol)" },
+      { id: 5, es: "decorar", en: "to decorate (-ar verb)" },
+      { id: 6, es: "la nieve", en: "śnieg (snow)" }
+    ];
+
+    const norm = s => s.trim().toLowerCase().replace(/[¿?¡!.,]/g, "").replace(/\s+/g, " ");
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = VOCAB.map(v => `
+        <div class="vocab-card">
+          <div class="vocab-es">${v.es}</div>
+          <div class="vocab-en">${v.en}</div>
+          <div class="vocab-pl">${v.pl}</div>
+        </div>
+      `).join("");
+    }
+
+    // Exercise 2: instant verification on article click
+    const genderState = Array(GENDER_ITEMS.length).fill(null);
+
+    function renderGender() {
+      const el = document.getElementById("genderList");
+      el.innerHTML = GENDER_ITEMS.map((item, idx) => `
+        <div class="ex-item noun-card" data-idx="${idx}">
+          <div class="noun-meta">${idx + 1}. ${item.numberLabel}</div>
+          <div class="article-pills" id="gp-${idx}">
+            ${item.articles.map(a => `<button type="button" class="pill-btn" data-art="${a}" onclick="selectAndCheckArticle(${idx}, '${a}', this)">${a}</button>`).join("")}
+          </div>
+          <div class="noun-word">${item.noun}</div>
+          <div class="feedback" id="gf-${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function selectAndCheckArticle(idx, art, btn) {
+      const item = GENDER_ITEMS[idx];
+      const gp = document.getElementById(`gp-${idx}`);
+      const card = document.querySelector(`#genderList .ex-item[data-idx="${idx}"]`);
+      const fb = document.getElementById(`gf-${idx}`);
+
+      gp.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active-ok", "active-bad"));
+      card.classList.remove("is-ok", "is-bad");
+
+      if (art === item.answerArticle) {
+        btn.classList.add("active-ok");
+        card.classList.add("is-ok");
+        fb.className = "feedback ok";
+        fb.textContent = `✓ ${item.answerArticle} ${item.noun} — ${item.translation}`;
+        genderState[idx] = true;
+      } else {
+        btn.classList.add("active-bad");
+        card.classList.add("is-bad");
+        fb.className = "feedback bad";
+        fb.textContent = `✗ Try again. ${item.tip}`;
+        genderState[idx] = false;
+      }
+
+      const score = genderState.filter(Boolean).length;
+      document.getElementById("genderScore").textContent = `Score: ${score} / ${GENDER_ITEMS.length}`;
+    }
+
+    function resetGender() {
+      genderState.fill(null);
+      GENDER_ITEMS.forEach((_, idx) => {
+        const gp = document.getElementById(`gp-${idx}`);
+        gp.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active-ok", "active-bad"));
+        const card = document.querySelector(`#genderList .ex-item[data-idx="${idx}"]`);
+        card.classList.remove("is-ok", "is-bad");
+        const fb = document.getElementById(`gf-${idx}`);
+        fb.textContent = "";
+        fb.className = "feedback";
+      });
+      document.getElementById("genderScore").textContent = `Score: 0 / ${GENDER_ITEMS.length}`;
+    }
+
+    // Exercises 3 & 4: Enter-key verification
+    const verbState = Array(VERB_ITEMS.length).fill(false);
+    const sentenceState = Array(SENTENCE_ITEMS.length).fill(false);
+
+    function renderVerbs() {
+      const el = document.getElementById("verbList");
+      el.innerHTML = VERB_ITEMS.map((item, idx) => `
+        <div class="ex-item" data-idx="${idx}">
+          <div class="ex-prompt">
+            <span>${item.before}</span>
+            <input type="text" class="inline-input" id="v-${idx}" placeholder="" onkeydown="handleEnter(event, () => checkSingleVerb(${idx}))" />
+            <span>${item.after}</span>
+          </div>
+          <div class="feedback" id="vf-${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkSingleVerb(idx) {
+      const item = VERB_ITEMS[idx];
+      const input = document.getElementById(`v-${idx}`);
+      const val = norm(input.value);
+      const card = document.querySelector(`#verbList .ex-item[data-idx="${idx}"]`);
+      const fb = document.getElementById(`vf-${idx}`);
+      card.classList.remove("is-ok", "is-bad");
+
+      if (!val) {
+        fb.textContent = "";
+        verbState[idx] = false;
+      } else if (item.answers.map(norm).includes(val)) {
+        card.classList.add("is-ok");
+        fb.className = "feedback ok";
+        fb.textContent = `✓ Correct! ${item.tip}`;
+        verbState[idx] = true;
+      } else {
+        card.classList.add("is-bad");
+        fb.className = "feedback bad";
+        fb.textContent = `✗ Try "${item.answers[0]}". ${item.tip}`;
+        verbState[idx] = false;
+      }
+      const score = verbState.filter(Boolean).length;
+      document.getElementById("verbScore").textContent = `Score: ${score} / ${VERB_ITEMS.length}`;
+    }
+
+    function renderSentences() {
+      const el = document.getElementById("sentenceList");
+      el.innerHTML = SENTENCE_ITEMS.map((item, idx) => `
+        <div class="ex-item" data-idx="${idx}">
+          <div class="ex-prompt">${item.prompt}</div>
+          <div class="row-controls">
+            <input type="text" class="wide" id="s-${idx}" placeholder="" onkeydown="handleEnter(event, () => checkSingleSentence(${idx}))" />
+          </div>
+          <div class="feedback" id="sf-${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkSingleSentence(idx) {
+      const item = SENTENCE_ITEMS[idx];
+      const input = document.getElementById(`s-${idx}`);
+      const val = norm(input.value);
+      const card = document.querySelector(`#sentenceList .ex-item[data-idx="${idx}"]`);
+      const fb = document.getElementById(`sf-${idx}`);
+      card.classList.remove("is-ok", "is-bad");
+
+      if (!val) {
+        fb.textContent = "";
+        sentenceState[idx] = false;
+      } else if (item.answers.map(norm).includes(val)) {
+        card.classList.add("is-ok");
+        fb.className = "feedback ok";
+        fb.textContent = `✓ Great job! ${item.tip}`;
+        sentenceState[idx] = true;
+      } else {
+        card.classList.add("is-bad");
+        fb.className = "feedback bad";
+        fb.textContent = `✗ Model answer: "${item.answers[0]}". ${item.tip}`;
+        sentenceState[idx] = false;
+      }
+      const score = sentenceState.filter(Boolean).length;
+      document.getElementById("sentenceScore").textContent = `Score: ${score} / ${SENTENCE_ITEMS.length}`;
+    }
+
+    function handleEnter(event, fn) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        fn();
+      }
+    }
+
+    function resetInputs(listId, scoreId) {
+      const container = document.getElementById(listId);
+      container.querySelectorAll(".ex-item").forEach(c => c.classList.remove("is-ok", "is-bad"));
+      container.querySelectorAll("input").forEach(i => i.value = "");
+      container.querySelectorAll(".feedback").forEach(f => { f.textContent = ""; f.className = "feedback"; });
+      if (listId === "verbList") verbState.fill(false);
+      if (listId === "sentenceList") sentenceState.fill(false);
+      const total = container.querySelectorAll(".ex-item").length;
+      document.getElementById(scoreId).textContent = `Score: 0 / ${total}`;
+    }
+
+    // Matching Game (automatic verification on second click)
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedCount = 0;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatching() {
+      selectedLeft = null;
+      selectedRight = null;
+      matchedCount = 0;
+      document.getElementById("matchScore").textContent = `Matched: 0 / ${MATCH_PAIRS.length}`;
+      document.getElementById("matchStatus").textContent = "";
+
+      const left = document.getElementById("matchLeft");
+      const right = document.getElementById("matchRight");
+
+      left.innerHTML = shuffle(MATCH_PAIRS).map(p =>
+        `<button class="match-tile" data-side="left" data-id="${p.id}" onclick="pickTile(this)">${p.es}</button>`
+      ).join("");
+
+      right.innerHTML = shuffle(MATCH_PAIRS).map(p =>
+        `<button class="match-tile" data-side="right" data-id="${p.id}" onclick="pickTile(this)">${p.en}</button>`
+      ).join("");
+    }
+
+    function pickTile(btn) {
+      if (btn.classList.contains("matched")) return;
+      const side = btn.dataset.side;
+      if (side === "left") {
+        document.querySelectorAll('#matchLeft .match-tile').forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedLeft = btn;
+      } else {
+        document.querySelectorAll('#matchRight .match-tile').forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedRight = btn;
+      }
+
+      if (selectedLeft && selectedRight) {
+        const lId = selectedLeft.dataset.id;
+        const rId = selectedRight.dataset.id;
+        const status = document.getElementById("matchStatus");
+        if (lId === rId) {
+          selectedLeft.classList.remove("selected");
+          selectedRight.classList.remove("selected");
+          selectedLeft.classList.add("matched");
+          selectedRight.classList.add("matched");
+          matchedCount++;
+          document.getElementById("matchScore").textContent = `Matched: ${matchedCount} / ${MATCH_PAIRS.length}`;
+          status.className = "feedback ok";
+          status.textContent = matchedCount === MATCH_PAIRS.length ? "All matched! ¡Excelente!" : "Nice match!";
+        } else {
+          const a = selectedLeft, b = selectedRight;
+          a.classList.add("wrong");
+          b.classList.add("wrong");
+          status.className = "feedback bad";
+          status.textContent = "Not a match—try again.";
+          setTimeout(() => {
+            a.classList.remove("selected", "wrong");
+            b.classList.remove("selected", "wrong");
+          }, 450);
+        }
+        selectedLeft = null;
+        selectedRight = null;
+      }
+    }
+
+    renderVocab();
+    renderGender();
+    renderVerbs();
+    renderSentences();
+    initMatching();
+  </script>
+</body>
+</html>
