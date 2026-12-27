@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recap: Verbs &amp; Vocabulary • Emily | Spanish with María</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #FF79AC;
+      --light-pink: #FFB3D1;
+      --pale-pink: #FFEBF2;
+      --mint: #2EC4B6;
+      --yellow: #FF9F1C;
+      --black: #121118;
+      --white: #FFFFFF;
+      --gray: #4E4A59;
+      --ok-bg: #E6F9F5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--pale-pink);
+      color: var(--black);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 var(--black);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--black);
+      background: var(--light-pink);
+      color: var(--black);
+    }
+
+    .pill.mint { background: var(--mint); color: var(--white); }
+    .pill.yellow { background: var(--yellow); color: var(--black); }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+      text-shadow: 1px 1px 0 var(--black);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      padding: 10px 16px;
+      background: var(--white);
+      color: var(--black);
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--light-pink); }
+    .tab-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--black); }
+    .tab-btn.active { background: var(--pink); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* CARD */
+    .card {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 var(--black);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      color: var(--gray);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    /* SUMMARY TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 26px;
+    }
+
+    table.recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    table.recap-table th,
+    table.recap-table td {
+      border: 2px solid var(--black);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.recap-table th {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--light-pink);
+    }
+
+    table.recap-table tr:nth-child(even) td {
+      background: #FFF7FA;
+    }
+
+    /* COVERFLOW 3D CAROUSEL */
+    .carousel-section {
+      background: #FFF7FA;
+      border: 2.5px solid var(--black);
+      border-radius: 20px;
+      padding: 22px 16px 26px;
+    }
+
+    .carousel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .carousel-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 4px 14px;
+    }
+
+    .carousel-stage {
+      position: relative;
+      height: 278px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+
+    .slide-card {
+      position: absolute;
+      width: min(430px, 86%);
+      height: 238px;
+      cursor: pointer;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      user-select: none;
+    }
+
+    .slide-card.is-prev {
+      transform: translateX(-78%) scale(0.74);
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    .slide-card.is-current {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      z-index: 3;
+    }
+
+    .slide-card.is-next {
+      transform: translateX(78%) scale(0.74);
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    .slide-card.is-hidden {
+      transform: translateX(0) scale(0.5);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-card.flipped .slide-inner {
+      transform: rotateY(180deg);
+    }
+
+    .slide-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 0 var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-front {
+      background: var(--pale-pink);
+    }
+
+    .slide-back {
+      background: var(--ok-bg);
+      transform: rotateY(180deg);
+    }
+
+    .mini-badge {
+      align-self: flex-start;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--black);
+      background: var(--white);
+    }
+
+    .mini-badge.mint { background: var(--mint); color: var(--white); }
+
+    .slide-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.48rem;
+      color: var(--black);
+      line-height: 1.25;
+    }
+
+    .slide-context {
+      font-size: 0.92rem;
+      color: var(--gray);
+      border-top: 2px dashed var(--pink);
+      padding-top: 8px;
+    }
+
+    .slide-back .slide-context {
+      border-top-color: var(--mint);
+      color: var(--black);
+    }
+
+    .slide-cue {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--black);
+      opacity: 0.78;
+    }
+
+    .carousel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      padding: 9px 18px;
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--black);
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--black); }
+    .btn-pink { background: var(--pink); }
+    .btn-mint { background: var(--mint); color: var(--white); }
+    .btn-yellow { background: var(--yellow); }
+
+    /* CONTEXT SENTENCES */
+    .context-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .context-box {
+      background: var(--pale-pink);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .context-box strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.03rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .context-box span {
+      font-size: 0.88rem;
+      color: var(--gray);
+    }
+
+    /* CTA */
+    .cta-box {
+      background: var(--black);
+      color: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 30px 26px;
+      text-align: center;
+      margin-top: 28px;
+      box-shadow: 0 6px 0 var(--pink);
+    }
+
+    .cta-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .cta-box p { color: #F4EFF6; margin-bottom: 18px; }
+
+    .cta-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      background: var(--pink);
+      color: var(--black);
+      border: 2.5px solid var(--white);
+      border-radius: 16px;
+      padding: 12px 24px;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 0 var(--white);
+    }
+
+    .cta-btn:hover { background: var(--light-pink); }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .slide-card.is-prev { transform: translateX(-62%) scale(0.65); }
+      .slide-card.is-next { transform: translateX(62%) scale(0.65); }
+      .slide-word { font-size: 1.28rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">🌸 Recap for Emily • Lessons 1–2</span>
+        <span class="pill mint">Table + Coverflow 3D Cards</span>
+        </div>
+      <h1>Vocabulary &amp; Verbs <span>Recap</span></h1>
+      <p>
+        Every item from our recap has a reference table and a 3D coverflow deck: flip the center card to see both the word translation and the English translation of its example.
+      </p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab-nouns', this)">1. Nouns (el / la)</button>
+      <button class="tab-btn" onclick="openTab('tab-verbs', this)">2. Verbs</button>
+      <button class="tab-btn" onclick="openTab('tab-adj', this)">3. Adjectives</button>
+      <button class="tab-btn" onclick="openTab('tab-adv-conn', this)">4. Adverbs &amp; Connectors</button>
+      <button class="tab-btn" onclick="openTab('tab-sentences', this)">5. Session Examples</button>
+    </nav>
+
+    <!-- 1. NOUNS -->
+    <div id="tab-nouns" class="panel active">
+      <section class="card">
+        <span class="kicker">Category 1 • Sustantivos</span>
+        <h2>Nouns Reference Table &amp; 3D Carousel</h2>
+        <p class="desc">Includes standard articles, plural forms, and tricky gender words (like <em>el problema</em> and <em>el día</em>).</p>
+        <div class="table-wrap"><table class="recap-table" id="tbl-nouns"></table></div>
+        <div class="carousel-section" id="car-nouns"></div>
+      </section>
+    </div>
+
+    <!-- 2. VERBS -->
+    <div id="tab-verbs" class="panel">
+      <section class="card">
+        <span class="kicker">Category 2 • Verbos</span>
+        <h2>Verbs Reference Table &amp; 3D Carousel</h2>
+        <p class="desc">Includes <strong>sanar</strong>, <strong>encontrar</strong>, <strong>poder</strong>, <strong>compartir</strong>, <strong>empezar</strong>, <strong>trabajar</strong>, <strong>sentirse</strong>, <strong>querer</strong>, <strong>hablar</strong>, <strong>tener</strong>, <strong>ser</strong>, and <strong>estar</strong>.</p>
+        <div class="table-wrap"><table class="recap-table" id="tbl-verbs"></table></div>
+        <div class="carousel-section" id="car-verbs"></div>
+      </section>
+    </div>
+
+    <!-- 3. ADJECTIVES -->
+    <div id="tab-adj" class="panel">
+      <section class="card">
+        <span class="kicker">Category 3 • Adjetivos y Estados</span>
+        <h2>Adjectives Reference Table &amp; 3D Carousel</h2>
+        <p class="desc">Emotional states and descriptive words from our sessions and <em>EssentialVocabulary.html</em>.</p>
+        <div class="table-wrap"><table class="recap-table" id="tbl-adj"></table></div>
+        <div class="carousel-section" id="car-adj"></div>
+      </section>
+    </div>
+
+    <!-- 4. ADVERBS & CONNECTORS -->
+    <div id="tab-adv-conn" class="panel">
+      <section class="card">
+        <span class="kicker">Category 4 • Adverbios, Conectores y Determinantes</span>
+        <h2>Adverbs, Connectors &amp; Key Words</h2>
+        <p class="desc">Adverbs, connectors, prepositions, and determiners used to build warm session sentences.</p>
+        <div class="table-wrap"><table class="recap-table" id="tbl-adv"></table></div>
+        <div class="carousel-section" id="car-adv"></div>
+      </section>
+    </div>
+
+    <!-- 5. SESSION EXAMPLES -->
+    <div id="tab-sentences" class="panel">
+      <section class="card">
+        <span class="kicker">Category 5 • Frases Clave en Contexto</span>
+        <h2>Recent Session Sentences Check</h2>
+        <p class="desc">Read these together to see how your verbs and nouns work naturally in therapy.</p>
+        <div class="context-list">
+          <div class="context-box"><strong>antes de empezar</strong><span>before starting (<em>empezar</em>)</span></div>
+          <div class="context-box"><strong>me siento un poco confundida</strong><span>I feel a little confused (<em>sentirse</em>)</span></div>
+          <div class="context-box"><strong>trabajo en el hospital</strong><span>I work at the hospital (<em>trabajar</em>)</span></div>
+          <div class="context-box"><strong>no puedo calmar la mente</strong><span>I can’t calm my mind (<em>poder</em> + <em>la mente</em>)</span></div>
+          <div class="context-box"><strong>Tengo mucho estrés.</strong><span>I have a lot of stress (<em>tener</em> + <em>el estrés</em>)</span></div>
+          <div class="context-box"><strong>Quiero hablar de mis pensamientos.</strong><span>I want to talk about my thoughts (<em>querer</em> + <em>hablar</em>)</span></div>
+          <div class="context-box"><strong>Gracias por compartir eso conmigo.</strong><span>Thank you for sharing that with me (<em>compartir</em>)</span></div>
+          <div class="context-box"><strong>Es normal sentirse así.</strong><span>It’s normal to feel that way (<em>ser</em> + <em>sentirse</em>)</span></div>
+          <div class="context-box"><strong>todo está muy claro.</strong><span>everything is very clear (<em>estar</em>)</span></div>
+          <div class="context-box"><strong>encontrar la calma</strong><span>to find calm (<em>encontrar</em> + <em>la calma</em>)</span></div>
+          <div class="context-box"><strong>sanar el trauma</strong><span>to heal trauma (<em>sanar</em> + <em>el trauma</em>)</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h2>¿Lista para nuestra próxima clase de español?</h2>
+      <p>Ready for our next Spanish lesson? Let’s keep reviewing at your own pace.</p>
+      <a class="cta-btn" href="https://preply.com" target="_blank" rel="noopener noreferrer">
+        Reserva una clase en Preply / Book a lesson on Preply
+      </a>
+    </div>
+
+    <footer>Spanish Lessons with María • Recap for Emily</footer>
+  </div>
+
+  <script>
+    const categories = {
+      nouns: {
+        tbl: 'tbl-nouns',
+        car: 'car-nouns',
+        headers: ['Spanish (Article)', 'English', 'Context'],
+        items: [
+          { tag: 'el (masc.)', word: 'el espacio', en: 'the space', ctx: 'un espacio seguro', ctxEn: 'a safe space' },
+          { tag: 'el (masc.)', word: 'el estrés', en: 'the stress', ctx: 'Tengo mucho estrés.', ctxEn: 'I have a lot of stress.' },
+          { tag: 'el (masc.)', word: 'el apoyo', en: 'the support', ctx: 'Gracias por tu apoyo.', ctxEn: 'Thank you for your support.' },
+          { tag: 'el (masc.)', word: 'el cambio', en: 'the change', ctx: 'un cambio positivo', ctxEn: 'a positive change' },
+          { tag: 'el (masc.)', word: 'el descanso', en: 'the rest', ctx: 'necesitar descanso', ctxEn: 'to need rest' },
+          { tag: 'tricky el', word: 'el problema', en: 'the problem', ctx: 'un problema difícil', ctxEn: 'a difficult problem' },
+          { tag: 'tricky el', word: 'el día', en: 'the day', ctx: 'en este día', ctxEn: 'on this day' },
+          { tag: 'tricky el', word: 'el tema', en: 'the topic / theme', ctx: 'un tema importante', ctxEn: 'an important topic' },
+          { tag: 'tricky el', word: 'el trauma', en: 'the trauma', ctx: 'sanar el trauma', ctxEn: 'to heal trauma' },
+          { tag: 'tricky el', word: 'el sistema', en: 'the system', ctx: 'sistema de apoyo', ctxEn: 'support system' },
+          { tag: 'el (-r)', word: 'el bienestar', en: 'the wellbeing', ctx: 'tu bienestar emocional', ctxEn: 'your emotional wellbeing' },
+          { tag: 'el (-e)', word: 'el límite', en: 'the boundary', ctx: 'los límites sanos', ctxEn: 'healthy boundaries' },
+          { tag: 'la (fem.)', word: 'la calma', en: 'the calm', ctx: 'encontrar la calma', ctxEn: 'to find calm' },
+          { tag: 'la (fem.)', word: 'la escucha', en: 'the listening', ctx: 'la escucha activa', ctxEn: 'active listening' },
+          { tag: 'la (fem.)', word: 'la emoción', en: 'the emotion', ctx: 'una emoción fuerte', ctxEn: 'a strong emotion' },
+          { tag: 'las (pl. fem.)', word: 'las emociones', en: 'the emotions', ctx: 'las emociones de hoy', ctxEn: 'today’s emotions' },
+          { tag: 'la (fem.)', word: 'la sesión', en: 'the session', ctx: 'en esta sesión', ctxEn: 'in this session' },
+          { tag: 'la (fem.)', word: 'la confianza', en: 'the trust / confidence', ctx: 'construir confianza', ctxEn: 'to build trust' },
+          { tag: 'la (-e)', word: 'la mente', en: 'the mind', ctx: 'calmar la mente', ctxEn: 'to calm the mind' },
+          { tag: 'la (-d)', word: 'la salud', en: 'the health', ctx: 'la salud mental', ctxEn: 'mental health' },
+          { tag: 'la (-z)', word: 'la paz', en: 'the peace', ctx: 'la paz interior', ctxEn: 'inner peace' },
+          { tag: 'la (fem.)', word: 'la pregunta', en: 'the question', ctx: '¿Tienes alguna pregunta?', ctxEn: 'Do you have any questions?' },
+          { tag: 'la (-ión)', word: 'la cuestión', en: 'the issue / matter', ctx: 'una cuestión importante', ctxEn: 'an important issue' },
+          { tag: 'los (pl. masc.)', word: 'los sentimientos', en: 'the feelings', ctx: 'mis sentimientos', ctxEn: 'my feelings' },
+          { tag: 'los (pl. masc.)', word: 'los pasos', en: 'the steps', ctx: 'paso a paso', ctxEn: 'step by step' }
+        ]
+      },
+      verbs: {
+        tbl: 'tbl-verbs',
+        car: 'car-verbs',
+        headers: ['Verb', 'English', 'Context'],
+        items: [
+          { tag: 'verb', word: 'sanar', en: 'to heal', ctx: 'sanar el trauma', ctxEn: 'to heal trauma' },
+          { tag: 'verb', word: 'encontrar', en: 'to find', ctx: 'encontrar la calma', ctxEn: 'to find calm' },
+          { tag: 'verb', word: 'empezar', en: 'to start / begin', ctx: 'antes de empezar', ctxEn: 'before starting' },
+          { tag: 'verb', word: 'sentirse', en: 'to feel', ctx: 'me siento confundida', ctxEn: 'I feel confused' },
+          { tag: 'verb', word: 'trabajar', en: 'to work', ctx: 'trabajo en el hospital', ctxEn: 'I work at the hospital' },
+          { tag: 'verb', word: 'poder', en: 'to be able to / can', ctx: 'no puedo calmar la mente', ctxEn: 'I can’t calm the mind' },
+          { tag: 'verb', word: 'tener', en: 'to have', ctx: 'Tengo mucho estrés.', ctxEn: 'I have a lot of stress.' },
+          { tag: 'verb', word: 'querer', en: 'to want', ctx: 'Quiero hablar de...', ctxEn: 'I want to talk about...' },
+          { tag: 'verb', word: 'hablar', en: 'to talk / speak', ctx: '¿De qué te gustaría hablar?', ctxEn: 'What would you like to talk about?' },
+          { tag: 'verb', word: 'compartir', en: 'to share', ctx: 'gracias por compartir eso conmigo', ctxEn: 'thank you for sharing that with me' },
+          { tag: 'verb', word: 'ser', en: 'to be (identity / essence)', ctx: 'Es normal sentirse así.', ctxEn: 'It’s normal to feel that way.' },
+          { tag: 'verb', word: 'estar', en: 'to be (state / condition)', ctx: 'todo está muy claro', ctxEn: 'everything is very clear' },
+          { tag: 'verb', word: 'dedicar(se)', en: 'to dedicate / do for work', ctx: '¿A qué te dedicas?', ctxEn: 'What do you do for work?' },
+          { tag: 'verb', word: 'calmar', en: 'to calm', ctx: 'calmar la mente', ctxEn: 'to calm the mind' },
+          { tag: 'verb', word: 'escuchar', en: 'to listen', ctx: 'Te escucho.', ctxEn: 'I’m listening to you.' }
+        ]
+      },
+      adj: {
+        tbl: 'tbl-adj',
+        car: 'car-adj',
+        headers: ['Adjective', 'English', 'Context'],
+        items: [
+          { tag: 'quality', word: 'seguro / segura', en: 'safe', ctx: 'este espacio seguro', ctxEn: 'this safe space' },
+          { tag: 'state', word: 'tranquilo / tranquila', en: 'calm / peaceful', ctx: 'más tranquila', ctxEn: 'calmer / more at peace' },
+          { tag: 'state', word: 'cansado / cansada', en: 'tired', ctx: 'Estoy cansada hoy.', ctxEn: 'I’m tired today.' },
+          { tag: 'state', word: 'estresado / estresada', en: 'stressed', ctx: 'muy estresada', ctxEn: 'very stressed' },
+          { tag: 'state', word: 'ansioso / ansiosa', en: 'anxious', ctx: 'Hoy estoy ansiosa.', ctxEn: 'Today I’m anxious.' },
+          { tag: 'state', word: 'confundido / confundida', en: 'confused', ctx: 'me siento confundida', ctxEn: 'I feel confused' },
+          { tag: 'state', word: 'enojado / enojada', en: 'angry / upset', ctx: 'Me siento enojada.', ctxEn: 'I feel angry.' },
+          { tag: 'state', word: 'preocupado / preocupada', en: 'worried', ctx: 'cansada y preocupada', ctxEn: 'tired and worried' },
+          { tag: 'state', word: 'triste', en: 'sad', ctx: 'Me siento triste.', ctxEn: 'I feel sad.' },
+          { tag: 'state', word: 'claro / clara', en: 'clear', ctx: 'todo está muy claro', ctxEn: 'everything is very clear' }
+        ]
+      },
+      adv: {
+        tbl: 'tbl-adv',
+        car: 'car-adv',
+        headers: ['Word', 'English', 'Context'],
+        items: [
+          { tag: 'adverb', word: 'hoy', en: 'today', ctx: '¿Cómo estás hoy?', ctxEn: 'How are you today?' },
+          { tag: 'adverb', word: 'despacio', en: 'slowly', ctx: 'hablar más despacio', ctxEn: 'to speak more slowly' },
+          { tag: 'adverb', word: 'bien', en: 'well / good', ctx: 'entenderte bien', ctxEn: 'to understand you well' },
+          { tag: 'adverb', word: 'mejor', en: 'better', ctx: 'un poco mejor', ctxEn: 'a little better' },
+          { tag: 'adverb', word: 'así', en: 'like this / so', ctx: 'Es normal sentirse así.', ctxEn: 'It’s normal to feel that way.' },
+          { tag: 'adverb', word: 'un poco', en: 'a little', ctx: 'un poco confundida', ctxEn: 'a little confused' },
+          { tag: 'connector', word: 'y', en: 'and', ctx: 'cansada y preocupada', ctxEn: 'tired and worried' },
+          { tag: 'connector', word: 'pero', en: 'but', ctx: 'cansada, pero bien', ctxEn: 'tired, but okay' },
+          { tag: 'preposition', word: 'de / sobre', en: 'of / from / about', ctx: 'hablar de / sobre', ctxEn: 'to talk about' },
+          { tag: 'prep + pro', word: 'conmigo', en: 'with me', ctx: 'gracias por compartir eso conmigo', ctxEn: 'thank you for sharing that with me' },
+          { tag: 'determiner', word: 'mi / mis', en: 'my (sing. / pl.)', ctx: 'mis pensamientos', ctxEn: 'my thoughts' },
+          { tag: 'determiner', word: 'este / alguna', en: 'this / any', ctx: 'en este día • alguna pregunta', ctxEn: 'on this day • any question' },
+          { tag: 'question', word: 'qué / cómo', en: 'what / how', ctx: '¿Cómo te sientes?', ctxEn: 'How do you feel?' },
+          { tag: 'comparison', word: 'como', en: 'as / like', ctx: 'trabajo como terapeuta', ctxEn: 'I work as a therapist' }
+        ]
+      }
+    };
+
+    const states = {};
+
+    Object.entries(categories).forEach(([key, cfg]) => {
+      const tbl = document.getElementById(cfg.tbl);
+      tbl.innerHTML = `
+        <thead><tr>${cfg.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${cfg.items.map(i => `<tr><td><strong>${i.word}</strong></td><td>${i.en}</td><td><em>${i.ctx}</em></td></tr>`).join('')}
+        </tbody>
+      `;
+
+      const car = document.getElementById(cfg.car);
+      car.innerHTML = `
+        <div class="carousel-header">
+          <span style="font-family:'Fredoka',sans-serif;font-size:1rem;">Click the center card to flip • Click side cards to slide</span>
+          <span class="carousel-counter" id="cnt-${key}">1 / ${cfg.items.length}</span>
+        </div>
+        <div class="carousel-stage" id="stage-${key}">
+          ${cfg.items.map((item, idx) => `
+            <div class="slide-card" data-idx="${idx}" onclick="handleSlideClick('${key}', ${idx})">
+              <div class="slide-inner">
+                <div class="slide-face slide-front">
+                  <span class="mini-badge">${item.tag}</span>
+                  <div class="slide-word">${item.word}</div>
+                  <div class="slide-context">Context: <em>${item.ctx}</em></div>
+                  <div class="slide-cue">Guess meaning • Click to flip ↻</div>
+                </div>
+                <div class="slide-face slide-back">
+                  <span class="mini-badge mint">English</span>
+                  <div class="slide-word">${item.en}</div>
+                  <div class="slide-context">Example: <em>“${item.ctxEn}”</em></div>
+                  <div class="slide-cue">Click to flip back ↺</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="carousel-controls">
+          <button class="btn-3d btn-yellow" onclick="stepSlide('${key}', -1)">← Previous</button>
+          <button class="btn-3d btn-pink" onclick="flipCurrent('${key}')">Flip Center Card</button>
+          <button class="btn-3d btn-yellow" onclick="stepSlide('${key}', 1)">Next →</button>
+          <button class="btn-3d btn-mint" onclick="resetFlips('${key}')">Reset Flips</button>
+        </div>
+      `;
+
+      states[key] = 0;
+      renderCarousel(key);
+    });
+
+    function renderCarousel(key) {
+      const total = categories[key].items.length;
+      const current = states[key];
+      const stage = document.getElementById('stage-' + key);
+      const cards = stage.querySelectorAll('.slide-card');
+
+      cards.forEach((card, idx) => {
+        card.classList.remove('is-prev', 'is-current', 'is-next', 'is-hidden');
+        if (idx === current) {
+          card.classList.add('is-current');
+        } else if (idx === (current - 1 + total) % total) {
+          card.classList.add('is-prev');
+        } else if (idx === (current + 1) % total) {
+          card.classList.add('is-next');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+
+      document.getElementById('cnt-' + key).textContent = `${current + 1} / ${total}`;
+    }
+
+    function stepSlide(key, delta) {
+      const total = categories[key].items.length;
+      states[key] = (states[key] + delta + total) % total;
+      renderCarousel(key);
+    }
+
+    function handleSlideClick(key, idx) {
+      const total = categories[key].items.length;
+      const current = states[key];
+      if (idx === current) {
+        document.querySelector(`#stage-${key} .slide-card[data-idx="${idx}"]`).classList.toggle('flipped');
+      } else if (idx === (current - 1 + total) % total) {
+        stepSlide(key, -1);
+      } else if (idx === (current + 1) % total) {
+        stepSlide(key, 1);
+      }
+    }
+
+    function flipCurrent(key) {
+      const current = states[key];
+      document.querySelector(`#stage-${key} .slide-card[data-idx="${current}"]`).classList.toggle('flipped');
+    }
+
+    function resetFlips(key) {
+      document.querySelectorAll(`#stage-${key} .slide-card`).forEach(c => c.classList.remove('flipped'));
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
