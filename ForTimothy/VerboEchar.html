@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repaso Cultural: Expresiones con el verbo "echar"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #FF79AC;
+      --pink-light: #FFB3D1;
+      --pink-soft: #FFEBF2;
+      --mint: #2EC4B6;
+      --mint-soft: #E6F9F7;
+      --mint: #2EC4B6;
+      --yellow-soft: #FFF4E5;
+      --ink: #121118;
+      --white: #FFFFFF;
+      --muted: #5A5566;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--pink-soft);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 24px 16px 70px;
+    }
+
+    .page-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 28px 30px;
+      box-shadow: 0 7px 0 var(--ink);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1 1 500px;
+    }
+
+    .num-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: var(--pink);
+      color: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.18;
+      margin: 4px 0 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .pill-tag {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: 0 6px 0 var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: var(--yellow-soft);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    th {
+      background: var(--mint-soft);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1.5px solid #ece8f0;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #fff9fb;
+    }
+
+    .expr {
+      color: #c91863;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    .syn-pill {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .callout {
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--ink);
+      border-left: 8px solid var(--yellow);
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-weight: 600;
+      margin-top: 18px;
+    }
+
+    .callout ul {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+
+    .callout li {
+      margin-bottom: 6px;
+    }
+
+    .block-banner {
+      background: var(--mint);
+      color: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px 22px;
+      box-shadow: 0 5px 0 var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .block-banner.pink {
+      background: var(--pink);
+    }
+
+    .block-banner h2 {
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .block-banner p {
+      font-weight: 600;
+    }
+
+    .q-card {
+      background: #fff9fb;
+      border: 2.5px solid var(--pink-light);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .q-card.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .q-card.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .translation {
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin: -4px 0 12px 40px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: 40px;
+    }
+
+    .opt-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      transform: translateY(-1px);
+      background: var(--yellow-soft);
+    }
+
+    .opt-btn.selected {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .opt-btn.is-correct {
+      background: var(--mint);
+      color: var(--white);
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .feedback {
+      margin: 10px 0 0 40px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .feedback.ok { color: #127369; }
+    .feedback.err { color: #b91c5c; }
+
+    .actions-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: 0 6px 0 var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 15px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn-mint { background: var(--mint); color: var(--white); }
+    .btn-pink { background: var(--pink); color: var(--white); }
+    .btn-white { background: var(--white); color: var(--ink); }
+
+    .result-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 135px;
+      padding: 1px 10px;
+      margin: 0 3px;
+      border-bottom: 3px solid var(--ink);
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      text-align: center;
+      background: var(--yellow-soft);
+      border-radius: 6px 6px 0 0;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .blank-slot.filled {
+      background: var(--yellow-soft);
+      color: #c91863;
+      border-bottom-color: #c91863;
+    }
+
+    .blank-slot.slot-ok {
+      background: var(--mint-soft);
+      color: #127369;
+      border-bottom-color: var(--mint);
+    }
+
+    .blank-slot.slot-err {
+      background: var(--pink-soft);
+      color: #b91c5c;
+      border-bottom-color: var(--pink);
+    }
+
+    /* Matching Game Styles */
+    .match-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .level-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .level-btn.active {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .level-btn.done {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .match-status {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .match-card {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      text-align: left;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.2s ease;
+    }
+
+    .match-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--pink-soft);
+    }
+
+    .match-card.active {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .match-card.matched {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: #127369;
+      box-shadow: none;
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .match-card.shake {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: #b91c5c;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .match-complete {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--mint-soft);
+      border: 2.5px solid var(--mint);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: #127369;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .match-complete.show {
+      display: flex;
+    }
+
+    @media (max-width: 640px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card, .card { padding: 20px; }
+      .options, .translation, .feedback { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero-card">
+      <div class="hero-left">
+        <div class="num-badge">VE</div>
+        <div>
+          <div class="kicker">Cápsula Cultural • Español General y Venezolano</div>
+          <h1>Expresiones con el verbo <em>echar</em></h1>
+          <p class="subtitle">Repaso visual, comprensión por contexto con sinónimos y práctica bilingüe.</p>
+        </div>
+      </div>
+      <div class="pill-tag">Verbo echar</div>
+    </header>
+
+    <!-- CUADRO DE REPASO -->
+    <section class="card">
+      <div class="card-header">
+        <div class="icon-box">📖</div>
+        <h2>1. Cuadro de repaso</h2>
+      </div>
+      <p class="desc">Antes de practicar, recuerda el significado y el <strong>sinónimo directo en español</strong> de cada expresión.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Expresión</th>
+              <th>Sinónimo directo</th>
+              <th>Significado en español (matiz venezolano)</th>
+              <th>Meaning &amp; nuance in English</th>
+              <th>Ejemplo bilingüe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="expr">Echar un ojo</td>
+              <td><span class="syn-pill">Revisar / vigilar</span></td>
+              <td>Revisar algo por encima, vigilar brevemente o echar una miradita.</td>
+              <td>To keep an eye on something, take a quick look, or check in briefly.</td>
+              <td>"Échale un ojo a la olla mientras voy al baño." / "Keep an eye on the pot while I go to the restroom."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar una llamada / un telefonazo</td>
+              <td><span class="syn-pill">Llamar</span></td>
+              <td>Hacer una llamada telefónica; <em>telefonazo</em> suena más rápido o informal.</td>
+              <td>To make a phone call; <em>telefonazo</em> feels a bit punchier or more abrupt/informal.</td>
+              <td>"Le echo un telefonazo cuando llegue." / "I'll give them a quick call when I get there."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar un cuento</td>
+              <td><span class="syn-pill">Contar</span></td>
+              <td>Contar una historia, anécdota o chisme; suele implicar tono conversacional.</td>
+              <td>To tell a story, anecdote, or piece of gossip in a chatty way.</td>
+              <td>"Ven para echarte un cuento." / "Come here, I've got a story to tell you."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar una siesta / un camarón</td>
+              <td><span class="syn-pill">Dormir un rato</span></td>
+              <td>Dormir un rato corto durante el día. En Venezuela <em>camarón</em> es muy coloquial.</td>
+              <td>To take a nap or catch some Z's; <em>camarón</em> is a playful, very colloquial Venezuelan twist.</td>
+              <td>"Me voy a echar un camarón de veinte minutos." / "I'm going to grab a 20-minute power nap."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar una manito / una mano</td>
+              <td><span class="syn-pill">Ayudar</span></td>
+              <td>Ayudar a alguien. El diminutivo <em>manito</em> suaviza el pedido o lo hace más cercano.</td>
+              <td>To lend a hand; the diminutive <em>manito</em> makes it warmer or softer.</td>
+              <td>"¿Me echas una manito con estas cajas?" / "Can you give me a hand with these boxes?"</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar un pie</td>
+              <td><span class="syn-pill">Bailar</span></td>
+              <td>Bailar, especialmente en fiestas o reuniones informales.</td>
+              <td>To dance, to hit the dance floor, or to "cut a rug."</td>
+              <td>"Vamos a echar un pie el sábado." / "Let's go dance on Saturday."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar broma</td>
+              <td><span class="syn-pill">Bromear</span></td>
+              <td>Bromear, vacilar o pasar el rato haciendo chistes sin malicia.</td>
+              <td>To joke around, tease playfully, or mess around.</td>
+              <td>"No te lo tomes a pecho, estaba echando broma." / "Don't take it to heart, I was just joking around."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar paja</td>
+              <td><span class="syn-pill">Delatar / acusar</span></td>
+              <td>Delatar a alguien, acusarlo o revelar un secreto.</td>
+              <td>To snitch on someone, rat them out, or spill a secret.</td>
+              <td>"No me vayas a echar paja con mi mamá de que salí anoche." — "Don't rat me out to my mom about going out last night."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar una partida</td>
+              <td><span class="syn-pill">Jugar</span></td>
+              <td>Jugar una ronda o sesión de dominó, cartas, ajedrez o videojuegos.</td>
+              <td>To play a round or match (dominoes, cards, video games).</td>
+              <td>"¿Echamos una partida de dominó?" / "Up for a game of dominoes?"</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar agua / echarle agua</td>
+              <td><span class="syn-pill">Regar</span></td>
+              <td>Literalmente regar plantas.</td>
+              <td>Literally to water plants.</td>
+              <td>"No te olvides de echarle agua a las matas." / "Don't forget to water the plants."</td>
+            </tr>
+            <tr>
+              <td class="expr">Echar gasolina / aceite</td>
+              <td><span class="syn-pill">Poner combustible</span></td>
+              <td>Poner combustible o aceite al carro/moto.</td>
+              <td>To put gas/fuel or oil in a car or engine.</td>
+              <td>"Tenemos que parar a echar gasolina." / "We need to stop for gas."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Dos detalles gramaticales útiles:</strong>
+        <ul>
+          <li><strong>Pronombres de objeto indirecto (le / les):</strong> Con <em>echar</em> en sentido figurado es habitual usar <em>le</em> ("Échale un ojo"); en plural pasa a <em>les</em> ("Échenles un ojo").</li>
+          <li><strong>Registro:</strong> Casi todas estas frases funcionan en español neutro o caribeño, salvo <em>camarón</em> (muy marcada como coloquial) y <em>echar paja</em>, donde conviene leer el tono del grupo antes de usarla.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 1 -->
+    <div class="block-banner">
+      <h2>Actividad 1: ¿Qué significa en este contexto?</h2>
+      <p>Lee cada fragmento y selecciona el <strong>sinónimo en español</strong> que mejor representa el uso del verbo <em>echar</em>.</p>
+    </div>
+
+    <section class="card" id="act1">
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">1</span><span>"Voy un momento al supermercado. Por favor, <strong>échale un ojo</strong> a los niños."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Bailar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Vigilar brevemente</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Delatar</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">2</span><span>"Cuando aterrice el avión y prenda el teléfono, te <strong>echo un telefonazo</strong> para que sepas que llegué bien."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Llamar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Ayudar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Regar</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="2">
+        <div class="q-top"><span class="q-num">3</span><span>"Siéntate y prepárate un café, que te voy a <strong>echar un cuento</strong> increíble de lo que pasó ayer en la oficina."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Descansar un rato</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Poner combustible</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Contar una historia</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">4</span><span>"Anoche casi no dormí por estar viendo una película. Voy a <strong>echarme un camarón</strong> en el sofá antes de la reunión."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Dormir un rato corto</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Jugar una ronda</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Bromear</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">5</span><span>"Esta maleta pesa demasiado y tengo que subir tres pisos. ¿Me <strong>echas una manito</strong>?"</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Acusar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Ayudar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Revisar por encima</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">6</span><span>"En la fiesta del sábado la música estuvo buenísima; todo el mundo <strong>echó un pie</strong> hasta la madrugada."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Bailar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Llamar por teléfono</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Regar las plantas</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="2">
+        <div class="q-top"><span class="q-num">7</span><span>"No te pongas serio, hombre, que solo estábamos <strong>echando broma</strong> con lo del corte de pelo."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Contar un secreto</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Vigilar algo</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Hacer chistes / vacilar</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">8</span><span>"Prométeme que no me vas a <strong>echar paja</strong> con el jefe si llego diez minutos tarde hoy."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Ayudar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Delatar / acusar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Descansar</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">9</span><span>"Todavía tenemos una hora libre antes de cenar. ¿<strong>Echamos una partida</strong> de ajedrez?"</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Jugar una ronda</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Bailar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Dormir un rato</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">10</span><span>"Hace mucho calor hoy y la tierra del jardín está muy seca. Hay que <strong>echarles agua</strong> a las matas."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Poner gasolina</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Regar</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Llamar</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">11</span><span>"El indicador del tablero ya está en reserva; si no paramos a <strong>echar gasolina</strong>, nos vamos a quedar en la vía."</span></div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">Poner combustible</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">Revisar por encima</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">Contar una historia</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 2 -->
+    <div class="block-banner pink">
+      <h2>Actividad 2: Completa la oración con la expresión adecuada</h2>
+      <p>Lee la oración incompleta y su traducción completa al inglés. Selecciona la expresión correcta con el verbo <em>echar</em>.</p>
+    </div>
+
+    <section class="card" id="act2">
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">1</span><span>Estoy preparando la cena; ¿puedes <span class="blank-slot">________</span> a la salsa para que no se queme?</span></div>
+        <div class="translation">I'm making dinner; can you keep an eye on the sauce so it doesn't burn?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echar un pie</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echarle un ojo</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar paja</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">2</span><span>Mi amigo me pidió que le <span class="blank-slot">________</span> apenas saliera del cine.</span></div>
+        <div class="translation">My friend asked me to give them a quick call as soon as I left the movie theater.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echara un telefonazo</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echara una partida</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echara agua</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">3</span><span>Mi abuelo siempre nos <span class="blank-slot">________</span> súper divertido sobre cómo conoció la ciudad.</span></div>
+        <div class="translation">My grandfather always tells us a super funny story about how he got to know the city.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echa broma</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echa un cuento</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echa gasolina</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">4</span><span>Después de almorzar los domingos, me encanta <span class="blank-slot">________</span> de media hora.</span></div>
+        <div class="translation">After lunch on Sundays, I love taking a half-hour nap.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echarme una siesta</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echar una manito</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar un ojo</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">5</span><span>Si estás libre esta tarde, ¿me <span class="blank-slot">________</span> moviendo el escritorio hacia la ventana?</span></div>
+        <div class="translation">If you're free this afternoon, can you lend me a hand moving the desk toward the window?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echas un cuento</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echas una manito</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echas paja</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="2">
+        <div class="q-top"><span class="q-num">6</span><span>No hace falta ir a una discoteca grande; en casa ponemos salsa y <span class="blank-slot">________</span> un rato.</span></div>
+        <div class="translation">We don't need to go to a big club; at home we put on salsa music and dance for a while.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echamos agua</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echamos gasolina</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echamos un pie</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">7</span><span>Entre amigos nos gusta <span class="blank-slot">________</span> todo el tiempo, pero siempre con respeto.</span></div>
+        <div class="translation">Among friends we like to joke around all the time, but always respectfully.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echar broma</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echar una siesta</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar una llamada</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">8</span><span>Si rompiste el vaso sin querer, díselo tú primero para que nadie te <span class="blank-slot">________</span>.</span></div>
+        <div class="translation">If you accidentally broke the glass, tell them yourself first so nobody rats you out.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">eche una mano</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">eche paja</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">eche un ojo</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="1">
+        <div class="q-top"><span class="q-num">9</span><span>Los viernes por la noche mis compañeros se conectan para <span class="blank-slot">________</span> de videojuegos.</span></div>
+        <div class="translation">On Friday nights my classmates log on to play a round of video games.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echar un camarón</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echar una partida</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar broma</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="0">
+        <div class="q-top"><span class="q-num">10</span><span>Antes de salir de viaje una semana, acuérdate de <span class="blank-slot">________</span> a las matas del balcón.</span></div>
+        <div class="translation">Before leaving on a trip for a week, remember to water the plants on the balcony.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echarle agua</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echar un pie</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar un cuento</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-card" data-answer="2">
+        <div class="q-top"><span class="q-num">11</span><span>Tenemos que pasar por la estación antes de tomar la autopista para <span class="blank-slot">________</span>.</span></div>
+        <div class="translation">We have to stop by the station before getting on the highway to get gas.</div>
+        <div class="options">
+          <button class="opt-btn" onclick="selectOpt(this, 0)">echar una siesta</button>
+          <button class="opt-btn" onclick="selectOpt(this, 1)">echar paja</button>
+          <button class="opt-btn" onclick="selectOpt(this, 2)">echar gasolina</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- BOTÓN FINAL -->
+    <section class="actions-card">
+      <div class="btn-row">
+        <button class="btn btn-mint" onclick="checkAll()">✅ Ver respuestas correctas</button>
+        <button class="btn btn-white" onclick="resetAll()">🔄 Reiniciar</button>
+      </div>
+      <div class="result-badge" id="result-text"></div>
+    </section>
+
+    <!-- JUEGO DE EMPAREJAR -->
+    <div class="block-banner" style="background: var(--yellow); color: var(--ink); margin-top: 28px;">
+      <h2 style="color: var(--ink);">Juego de Emparejar: Expresiones y Sinónimos</h2>
+      <p style="color: var(--ink);">Haz clic en una expresión con <em>echar</em> y luego en su sinónimo en español. Se verifica automáticamente al emparejar.</p>
+    </div>
+
+    <section class="card" id="match-game">
+      <div class="match-header">
+        <div class="level-tabs">
+          <button class="level-btn active" id="lvl-btn-1" onclick="loadMatchLevel(1)">Nivel 1 (5 expresiones)</button>
+          <button class="level-btn" id="lvl-btn-2" onclick="loadMatchLevel(2)">Nivel 2 (6 expresiones)</button>
+        </div>
+        <div class="match-status" id="match-status">Parejas: 0 / 5</div>
+      </div>
+
+      <div class="match-grid">
+        <div class="match-col">
+          <div class="match-col-title">Expresión con <em>echar</em></div>
+          <div id="match-left" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-title">Sinónimo en español</div>
+          <div id="match-right" class="match-col"></div>
+        </div>
+      </div>
+
+      <div class="match-complete" id="match-complete">
+        <span id="match-complete-msg">¡Excelente! Completaste el Nivel 1.</span>
+        <button class="btn btn-mint" id="next-lvl-btn" onclick="loadMatchLevel(2)">Ir al Nivel 2 →</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function selectOpt(btn, idx) {
+      const card = btn.closest('.q-card');
+      card.dataset.selected = idx;
+      card.querySelectorAll('.opt-btn').forEach(b => {
+        b.classList.remove('selected', 'is-correct', 'is-wrong');
+      });
+      btn.classList.add('selected');
+      card.classList.remove('correct', 'wrong');
+      const fb = card.querySelector('.feedback');
+      fb.textContent = '';
+      fb.className = 'feedback';
+
+      // Fill inline blank in Actividad 2
+      const slot = card.querySelector('.blank-slot');
+      if (slot) {
+        slot.textContent = btn.textContent;
+        slot.classList.remove('slot-ok', 'slot-err');
+        slot.classList.add('filled');
+      }
+    }
+
+    function checkAll() {
+      const cards = document.querySelectorAll('.q-card');
+      let hits = 0;
+
+      cards.forEach(card => {
+        const answer = Number(card.dataset.answer);
+        const selected = card.dataset.selected !== undefined ? Number(card.dataset.selected) : -1;
+        const buttons = card.querySelectorAll('.opt-btn');
+        const fb = card.querySelector('.feedback');
+        const slot = card.querySelector('.blank-slot');
+
+        card.classList.remove('correct', 'wrong');
+        buttons.forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+
+        buttons[answer].classList.add('is-correct');
+
+        if (selected === answer) {
+          card.classList.add('correct');
+          fb.textContent = '¡Correcto! ✓';
+          fb.className = 'feedback ok';
+          if (slot) {
+            slot.textContent = buttons[answer].textContent;
+            slot.classList.remove('slot-err');
+            slot.classList.add('filled', 'slot-ok');
+          }
+          hits++;
+        } else if (selected === -1) {
+          card.classList.add('wrong');
+          fb.textContent = 'Respuesta correcta: ' + buttons[answer].textContent;
+          fb.className = 'feedback err';
+          if (slot) {
+            slot.textContent = buttons[answer].textContent;
+            slot.classList.remove('slot-ok');
+            slot.classList.add('filled', 'slot-err');
+          }
+        } else {
+          card.classList.add('wrong');
+          buttons[selected].classList.add('is-wrong');
+          fb.textContent = 'Respuesta correcta: ' + buttons[answer].textContent;
+          fb.className = 'feedback err';
+          if (slot) {
+            slot.textContent = buttons[selected].textContent;
+            slot.classList.remove('slot-ok');
+            slot.classList.add('filled', 'slot-err');
+          }
+        }
+      });
+
+      document.getElementById('result-text').textContent = `Aciertos: ${hits} / ${cards.length}`;
+    }
+
+    function resetAll() {
+      document.querySelectorAll('.q-card').forEach(card => {
+        delete card.dataset.selected;
+        card.classList.remove('correct', 'wrong');
+        card.querySelectorAll('.opt-btn').forEach(b => {
+          b.classList.remove('selected', 'is-correct', 'is-wrong');
+        });
+        const fb = card.querySelector('.feedback');
+        fb.textContent = '';
+        fb.className = 'feedback';
+        const slot = card.querySelector('.blank-slot');
+        if (slot) {
+          slot.textContent = '________';
+          slot.classList.remove('filled', 'slot-ok', 'slot-err');
+        }
+      });
+      document.getElementById('result-text').textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---- JUEGO DE EMPAREJAR (2 NIVELES, AUTO-VERIFICABLE) ----
+    const matchLevels = {
+      1: [
+        { expr: 'Echar un ojo', syn: 'Revisar / vigilar brevemente' },
+        { expr: 'Echar una llamada / un telefonazo', syn: 'Llamar por teléfono' },
+        { expr: 'Echar un cuento', syn: 'Contar una historia o anécdota' },
+        { expr: 'Echar una siesta / un camarón', syn: 'Dormir un rato corto' },
+        { expr: 'Echar una manito / una mano', syn: 'Ayudar' }
+      ],
+      2: [
+        { expr: 'Echar un pie', syn: 'Bailar' },
+        { expr: 'Echar broma', syn: 'Bromear / hacer chistes' },
+        { expr: 'Echar paja', syn: 'Delatar / acusar' },
+        { expr: 'Echar una partida', syn: 'Jugar una ronda' },
+        { expr: 'Echar agua / echarle agua', syn: 'Regar' },
+        { expr: 'Echar gasolina / aceite', syn: 'Poner combustible' }
+      ]
+    };
+
+    let currentLevel = 1;
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedCount = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadMatchLevel(lvl) {
+      currentLevel = lvl;
+      selectedLeft = null;
+      selectedRight = null;
+      matchedCount = 0;
+
+      document.getElementById('lvl-btn-1').classList.toggle('active', lvl === 1);
+      document.getElementById('lvl-btn-2').classList.toggle('active', lvl === 2);
+
+      const pairs = matchLevels[lvl];
+      document.getElementById('match-status').textContent = `Parejas: 0 / ${pairs.length}`;
+      const completeBox = document.getElementById('match-complete');
+      completeBox.classList.remove('show');
+
+      const leftCol = document.getElementById('match-left');
+      const rightCol = document.getElementById('match-right');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      shuffle(pairs.map((p, i) => ({ ...p, id: i }))).forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'match-card';
+        btn.textContent = item.expr;
+        btn.dataset.id = item.id;
+        btn.onclick = () => pickCard('left', btn);
+        leftCol.appendChild(btn);
+      });
+
+      shuffle(pairs.map((p, i) => ({ ...p, id: i }))).forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'match-card';
+        btn.textContent = item.syn;
+        btn.dataset.id = item.id;
+        btn.onclick = () => pickCard('right', btn);
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function pickCard(side, btn) {
+      if (btn.classList.contains('matched')) return;
+
+      if (side === 'left') {
+        if (selectedLeft) selectedLeft.classList.remove('active');
+        selectedLeft = btn;
+      } else {
+        if (selectedRight) selectedRight.classList.remove('active');
+        selectedRight = btn;
+      }
+      btn.classList.add('active');
+
+      if (selectedLeft && selectedRight) {
+        const l = selectedLeft;
+        const r = selectedRight;
+        selectedLeft = null;
+        selectedRight = null;
+
+        if (l.dataset.id === r.dataset.id) {
+          l.classList.remove('active');
+          r.classList.remove('active');
+          l.classList.add('matched');
+          r.classList.add('matched');
+          l.disabled = true;
+          r.disabled = true;
+          matchedCount++;
+
+          const total = matchLevels[currentLevel].length;
+          document.getElementById('match-status').textContent = `Parejas: ${matchedCount} / ${total}`;
+
+          if (matchedCount === total) {
+            document.getElementById(`lvl-btn-${currentLevel}`).classList.add('done');
+            const box = document.getElementById('match-complete');
+            const msg = document.getElementById('match-complete-msg');
+            const nextBtn = document.getElementById('next-lvl-btn');
+
+            if (currentLevel === 1) {
+              msg.textContent = '¡Excelente! Completaste el Nivel 1 (5/5).';
+              nextBtn.style.display = 'inline-block';
+              nextBtn.textContent = 'Ir al Nivel 2 →';
+              nextBtn.onclick = () => loadMatchLevel(2);
+            } else {
+              msg.textContent = '¡Genial! Completaste las 11 expresiones del verbo echar.';
+              nextBtn.style.display = 'inline-block';
+              nextBtn.textContent = '🔄 Jugar de nuevo';
+              nextBtn.onclick = () => loadMatchLevel(1);
+            }
+            box.classList.add('show');
+          }
+        } else {
+          l.classList.remove('active');
+          r.classList.remove('active');
+          l.classList.add('shake');
+          r.classList.add('shake');
+          setTimeout(() => {
+            l.classList.remove('shake');
+            r.classList.remove('shake');
+          }, 380);
+        }
+      }
+    }
+
+    loadMatchLevel(1);
+  </script>
+</body>
+</html>
