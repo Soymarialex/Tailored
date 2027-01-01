@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 4: Regular -ar Verbs in the Present • Emily | Spanish with María</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #FF79AC;
+      --light-pink: #FFB3D1;
+      --pale-pink: #FFEBF2;
+      --mint: #2EC4B6;
+      --yellow: #FF9F1C;
+      --black: #121118;
+      --white: #FFFFFF;
+      --gray: #4E4A59;
+      --ok-bg: #E6F9F5;
+      --err-bg: #FFE9EC;
+      --err-border: #F43F5E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--pale-pink);
+      color: var(--black);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 var(--black);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--black);
+      background: var(--light-pink);
+      color: var(--black);
+    }
+
+    .pill.mint { background: var(--mint); color: var(--white); }
+    .pill.yellow { background: var(--yellow); color: var(--black); }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+      text-shadow: 1px 1px 0 var(--black);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      padding: 10px 16px;
+      background: var(--white);
+      color: var(--black);
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--light-pink); }
+    .tab-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--black); }
+    .tab-btn.active { background: var(--pink); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 var(--black);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      color: var(--gray);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .tip-banner {
+      background: var(--pale-pink);
+      border: 2px dashed var(--pink);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+
+    table.ar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    table.ar-table th,
+    table.ar-table td {
+      border: 2px solid var(--black);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.ar-table th {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--light-pink);
+    }
+
+    table.ar-table tr:nth-child(even) td { background: #FFF7FA; }
+
+    /* FLIP CARDS */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .flip-card {
+      background: var(--pale-pink);
+      border: 2.5px solid var(--black);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.15s ease;
+    }
+
+    .flip-card:hover { transform: translateY(-2px); background: #FFDCE9; }
+    .flip-card.flipped { background: var(--ok-bg); }
+
+    .badge-mini {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--black);
+      background: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .verb-es {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--black);
+    }
+
+    .verb-ctx {
+      font-size: 0.88rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .verb-en {
+      display: none;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1.5px dashed var(--mint);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .flip-card.flipped .verb-en { display: block; }
+
+    /* PRACTICE */
+    .practice-row {
+      background: var(--pale-pink);
+      border: 2px solid var(--black);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .practice-row label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .practice-sub {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ans-input {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 8px 14px;
+      border: 2.5px solid var(--black);
+      border-radius: 14px;
+      width: 210px;
+      background: var(--white);
+      outline: none;
+    }
+
+    .ans-input.correct { background: var(--ok-bg); border-color: var(--mint); }
+    .ans-input.incorrect { background: var(--err-bg); border-color: var(--err-border); }
+
+    .fb-tag { font-weight: 700; font-size: 0.92rem; }
+
+    /* QUANTIFIERS */
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--pale-pink);
+      border: 2.5px solid var(--black);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .q-phrase {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .q-en {
+      font-size: 0.86rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      padding: 5px 12px;
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .q-btn.right { background: var(--mint); color: var(--white); }
+    .q-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+
+    /* MATCHING GAME */
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .level-pills { display: flex; gap: 8px; }
+
+    .lvl-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .lvl-btn.active { background: var(--pink); }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .match-col h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .match-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .match-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 12px 14px;
+      border: 2.5px solid var(--black);
+      border-radius: 14px;
+      background: var(--pale-pink);
+      color: var(--black);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .match-btn:hover { background: var(--light-pink); }
+    .match-btn.selected { background: var(--yellow); transform: translateY(-2px); }
+    .match-btn.matched { background: var(--ok-bg); border-color: var(--mint); color: #136F63; cursor: default; }
+    .match-btn.temp-wrong { background: var(--err-bg); border-color: var(--err-border); }
+
+    .match-status { margin-top: 14px; font-weight: 700; font-size: 0.96rem; }
+
+    /* WARM CLOSINGS */
+    .context-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .context-box {
+      background: var(--pale-pink);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .context-box strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.03rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .context-box span {
+      font-size: 0.88rem;
+      color: var(--gray);
+      display: block;
+    }
+
+    /* BUTTONS & KEY */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+    .btn-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      padding: 10px 20px;
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--black);
+    }
+
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--black); }
+    .btn-pink { background: var(--pink); color: var(--black); }
+    .btn-mint { background: var(--mint); color: var(--white); }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .btn-white { background: var(--white); color: var(--black); }
+
+    .answer-key {
+      display: none;
+      margin-top: 14px;
+      background: var(--white);
+      border: 2.5px solid var(--mint);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+    }
+
+    .answer-key.open { display: block; }
+
+    /* CTA */
+    .cta-box {
+      background: var(--black);
+      color: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 20px;
+      padding: 30px 26px;
+      text-align: center;
+      margin-top: 28px;
+      box-shadow: 0 6px 0 var(--pink);
+    }
+
+    .cta-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .cta-box p { color: #F4EFF6; margin-bottom: 18px; }
+
+    .cta-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      background: var(--pink);
+      color: var(--black);
+      border: 2.5px solid var(--white);
+      border-radius: 16px;
+      padding: 12px 24px;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 0 var(--white);
+    }
+
+    .cta-btn:hover { background: var(--light-pink); }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">🌸 Lesson 4 Adapted for Emily • Level A1</span>
+        <span class="pill mint">Regular -ar Verbs</span>
+        </div>
+      <h1>Regular <em>-ar</em> Verbs in the Present: <span>Supportive Actions</span></h1>
+      <p>
+        Start with core therapy concepts, then learn how regular <strong>-ar</strong> verbs work in Spanish for listening, supporting, working, and healing. Click any card to flip its meaning.
+      </p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab-theory', this)">1. Theory &amp; Verbs</button>
+      <button class="tab-btn" onclick="openTab('tab-practice', this)">2. Conjugation Practice</button>
+      <button class="tab-btn" onclick="openTab('tab-quant', this)">3. Mucho / Poco Check</button>
+      <button class="tab-btn" onclick="openTab('tab-match', this)">4. Matching Game &amp; Closings</button>
+    </nav>
+
+    <!-- TAB 1: THEORY & VERBS -->
+    <div id="tab-theory" class="panel active">
+      <section class="card">
+        <span class="kicker">Clinical Vocabulary • Key Concepts</span>
+        <h2>New Vocabulary</h2>
+        <p class="desc">Click each card to check the English meaning.</p>
+
+        <div class="flip-grid" id="concept-cards">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">la (fem.)</span>
+            <div class="verb-es">la ansiedad</div>
+            <div class="verb-ctx">Ex: <em>Manejar la ansiedad</em></div>
+            <div class="verb-en">anxiety — “managing anxiety”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">el (masc.)</span>
+            <div class="verb-es">el apego</div>
+            <div class="verb-ctx">Ex: <em>un apego seguro</em></div>
+            <div class="verb-en">attachment — “a secure attachment”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">la (fem.)</span>
+            <div class="verb-es">la autoestima</div>
+            <div class="verb-ctx">Ex: <em>fortalecer la autoestima</em></div>
+            <div class="verb-en">self-esteem — “strengthening self-esteem”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">la (fem.)</span>
+            <div class="verb-es">la empatía</div>
+            <div class="verb-ctx">Ex: <em>escuchar con empatía</em></div>
+            <div class="verb-en">empathy — “listening with empathy”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">la (fem.)</span>
+            <div class="verb-es">la validación</div>
+            <div class="verb-ctx">Ex: <em>necesitar validación</em></div>
+            <div class="verb-en">validation — “needing validation”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">el (masc.)</span>
+            <div class="verb-es">el autoconocimiento</div>
+            <div class="verb-ctx">Ex: <em>camino de autoconocimiento</em></div>
+            <div class="verb-en">self-awareness — “path of self-awareness”</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker">Essential Theory • Stem + Ending</span>
+        <h2>How to Conjugate Regular <em>-ar</em> Verbs</h2>
+        <p class="desc">Drop <strong>-ar</strong> to find the stem (for example, <strong>ayudar → ayud-</strong>), then add the present-tense ending.</p>
+
+        <div class="tip-banner">
+          <strong>💡 Beginner Tip:</strong> Usually we drop the pronoun because the ending already shows the subject—unless we want clarity or emphasis (e.g., <em>Usted escucha</em> / <em>Yo ayudo</em>).
+        </div>
+
+        <div class="table-wrap">
+          <table class="ar-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Ending</th>
+                <th>Example: <em>ayudar</em> (to help)</th>
+                <th>English</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>yo</strong></td><td><strong>-o</strong></td><td><em>ayudo</em></td><td>I help / I am helping</td></tr>
+              <tr><td><strong>tú</strong></td><td><strong>-as</strong></td><td><em>ayudas</em></td><td>you help (warm)</td></tr>
+              <tr><td><strong>él / ella / usted</strong></td><td><strong>-a</strong></td><td><em>ayuda</em></td><td>he/she helps • you help (formal)</td></tr>
+              <tr><td><strong>nosotros / nosotras</strong></td><td><strong>-amos</strong></td><td><em>ayudamos</em></td><td>we help</td></tr>
+              <tr><td><strong>ellos / ellas / ustedes</strong></td><td><strong>-an</strong></td><td><em>ayudan</em></td><td>they help • you all help</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker">Filtered Vocabulary • Therapy &amp; Session Actions</span>
+        <h2>Core <em>-ar</em> Verbs for Your Practice</h2>
+        <p class="desc">Click a card to reveal the English translation and example meaning.</p>
+
+        <div class="flip-grid" id="verb-cards">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">hablar</div>
+            <div class="verb-ctx">Ex: <em>Hablo despacio.</em></div>
+            <div class="verb-en">to speak / to talk — “I speak slowly.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">escuchar</div>
+            <div class="verb-ctx">Ex: <em>Escucho con atención.</em></div>
+            <div class="verb-en">to listen — “I listen attentively.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">ayudar</div>
+            <div class="verb-ctx">Ex: <em>¿Cómo te ayudo hoy?</em></div>
+            <div class="verb-en">to help — “How do I help you today?”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">trabajar</div>
+            <div class="verb-ctx">Ex: <em>Trabajo en terapia.</em></div>
+            <div class="verb-en">to work — “I work in therapy.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">estudiar</div>
+            <div class="verb-ctx">Ex: <em>Estudio español.</em></div>
+            <div class="verb-en">to study — “I study Spanish.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">preparar</div>
+            <div class="verb-ctx">Ex: <em>Preparamos la sesión.</em></div>
+            <div class="verb-en">to prepare — “We prepare the session.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">tomar</div>
+            <div class="verb-ctx">Ex: <em>Tomo agua / café.</em></div>
+            <div class="verb-en">to take / to drink — “I drink water / coffee.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">dedicar</div>
+            <div class="verb-ctx">Ex: <em>Dedico tiempo a escuchar.</em></div>
+            <div class="verb-en">to dedicate — “I dedicate time to listening.”</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <span class="badge-mini">-ar verb</span>
+            <div class="verb-es">necesitar</div>
+            <div class="verb-ctx">Ex: <em>Necesito un momento.</em></div>
+            <div class="verb-en">to need — “I need a moment.”</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-3d btn-pink" onclick="toggleFlips(true)">Show all English</button>
+          <button class="btn-3d btn-white" onclick="toggleFlips(false)">Hide English</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: CONJUGATION PRACTICE -->
+    <div id="tab-practice" class="panel">
+      <section class="card">
+        <span class="kicker">Practice • Present -ar Conjugation</span>
+        <h2>Complete the Verb Forms</h2>
+        <p class="desc">Type the conjugated verb in the present tense and press <strong>Enter</strong> to jump to the next box.</p>
+
+        <div class="practice-row">
+          <label for="v1">1. Yo _______ (hablar) despacio en la sesión.</label>
+          <span class="practice-sub">I speak slowly in the session.</span>
+          <div class="inline-controls">
+            <input id="v1" class="ans-input" type="text" data-answer="hablo" placeholder="" />
+            <span class="fb-tag" id="fb-v1"></span>
+          </div>
+        </div>
+
+        <div class="practice-row">
+          <label for="v2">2. ¿Tú _______ (escuchar) música para relajarte?</label>
+          <span class="practice-sub">Do you listen to music to relax?</span>
+          <div class="inline-controls">
+            <input id="v2" class="ans-input" type="text" data-answer="escuchas" placeholder="" />
+            <span class="fb-tag" id="fb-v2"></span>
+          </div>
+        </div>
+
+        <div class="practice-row">
+          <label for="v3">3. Ella _______ (trabajar) en un hospital.</label>
+          <span class="practice-sub">She works at a hospital.</span>
+          <div class="inline-controls">
+            <input id="v3" class="ans-input" type="text" data-answer="trabaja" placeholder="" />
+            <span class="fb-tag" id="fb-v3"></span>
+          </div>
+        </div>
+
+        <div class="practice-row">
+          <label for="v4">4. Nosotros _______ (preparar) un espacio seguro.</label>
+          <span class="practice-sub">We prepare a safe space.</span>
+          <div class="inline-controls">
+            <input id="v4" class="ans-input" type="text" data-answer="preparamos" placeholder="" />
+            <span class="fb-tag" id="fb-v4"></span>
+          </div>
+        </div>
+
+        <div class="practice-row">
+          <label for="v5">5. ¿Ustedes _______ (tomar) notas en la consulta?</label>
+          <span class="practice-sub">Do you all take notes in the consultation?</span>
+          <div class="inline-controls">
+            <input id="v5" class="ans-input" type="text" data-answer="toman" placeholder="" />
+            <span class="fb-tag" id="fb-v5"></span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-3d btn-mint" onclick="checkVerbs()">Check Answers</button>
+          <button class="btn-3d btn-yellow" onclick="document.getElementById('v-key').classList.toggle('open')">Answer Key</button>
+          <button class="btn-3d btn-white" onclick="resetVerbs()">Reset</button>
+        </div>
+
+        <div id="v-key" class="answer-key">
+          <strong>Answer Key:</strong> 1. <em>hablo</em> &bull; 2. <em>escuchas</em> &bull; 3. <em>trabaja</em> &bull; 4. <em>preparamos</em> &bull; 5. <em>toman</em>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: QUANTIFIERS (6 EXAMPLES) -->
+    <div id="tab-quant" class="panel">
+      <section class="card">
+        <span class="kicker">Adjectives of Quantity • Agreement</span>
+        <h2>Choose <em>Mucho / Mucha / Muchos / Muchas</em> or <em>Poco / Poca</em></h2>
+        <p class="desc">Remember: quantity words before nouns match gender and number.</p>
+
+        <div class="q-grid">
+          <div class="q-card">
+            <div class="q-phrase">1. Tengo _______ estrés hoy.</div>
+            <div class="q-en">I have a lot of stress today. (masc. sing.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, true)">mucho</button>
+              <button class="q-btn" onclick="checkQ(this, false)">mucha</button>
+              <button class="q-btn" onclick="checkQ(this, false)">muchos</button>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-phrase">2. Hoy siento _______ emociones.</div>
+            <div class="q-en">Today I feel many emotions. (fem. pl.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, false)">mucho</button>
+              <button class="q-btn" onclick="checkQ(this, false)">muchos</button>
+              <button class="q-btn" onclick="checkQ(this, true)">muchas</button>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-phrase">3. Tengo _______ paciencia.</div>
+            <div class="q-en">I have little patince. (fem. sing.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, false)">poco</button>
+              <button class="q-btn" onclick="checkQ(this, true)">poca</button>
+              <button class="q-btn" onclick="checkQ(this, false)">pocos</button>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-phrase">4. Hay _______ cambios positivos.</div>
+            <div class="q-en">There are many positive changes. (masc. pl.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, true)">muchos</button>
+              <button class="q-btn" onclick="checkQ(this, false)">muchas</button>
+              <button class="q-btn" onclick="checkQ(this, false)">mucho</button>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-phrase">5. Esta semana tengo _______ descanso.</div>
+            <div class="q-en">This week I have little rest. (masc. sing.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, true)">poco</button>
+              <button class="q-btn" onclick="checkQ(this, false)">poca</button>
+              <button class="q-btn" onclick="checkQ(this, false)">pocos</button>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-phrase">6. ¿Tienes _______ preguntas hoy?</div>
+            <div class="q-en">Do you have many questions today? (fem. pl.)</div>
+            <div class="q-opts">
+              <button class="q-btn" onclick="checkQ(this, false)">muchos</button>
+              <button class="q-btn" onclick="checkQ(this, true)">muchas</button>
+              <button class="q-btn" onclick="checkQ(this, false)">mucha</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 4: MATCHING GAME (2 LEVELS) & WARM CLOSINGS -->
+    <div id="tab-match" class="panel">
+      <section class="card">
+        <span class="kicker">Activity • Matching Game (2 Levels)</span>
+        <h2>Match Vocabulary &amp; <em>-ar</em> Verbs</h2>
+        <div class="level-bar">
+          <p class="desc" style="margin-bottom:0;">Level 1: Clinical concepts • Level 2: Regular <em>-ar</em> verbs (6 pairs each).</p>
+          <div class="level-pills">
+            <button class="lvl-btn active" id="lvl1-btn" onclick="setMatchLevel(1)">Level 1: Concepts</button>
+            <button class="lvl-btn" id="lvl2-btn" onclick="setMatchLevel(2)">Level 2: -ar Verbs</button>
+          </div>
+        </div>
+
+        <div class="match-grid">
+          <div class="match-col">
+            <h3>Español</h3>
+            <div class="match-list" id="m-es"></div>
+          </div>
+          <div class="match-col">
+            <h3>English</h3>
+            <div class="match-list" id="m-en"></div>
+          </div>
+        </div>
+
+        <div class="match-status" id="m-status">Matched: 0 / 6 pairs</div>
+        <div class="btn-row">
+          <button class="btn-3d btn-yellow" onclick="resetMatch()">Play Again</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker">Warm Closings • Session Goodbyes</span>
+        <h2>Ways to Say Goodbye at the End of a Session</h2>
+        <p class="desc">Keep these supportive sign-offs handy to close your sessions with care.</p>
+
+        <div class="context-list" id="goodbyes-list">
+          <div class="context-box">
+            <strong>“Cuídate mucho, nos vemos la próxima semana.”</strong>
+            <span class="gb-en">Take good care of yourself, see you next week.</span>
+          </div>
+
+          <div class="context-box">
+            <strong>“Que tengas una buena semana, aquí te espero.”</strong>
+            <span class="gb-en">Have a good week; I’ll be here waiting for you.</span>
+          </div>
+
+          <div class="context-box">
+            <strong>“Descansa y sé amable contigo estos días. Hasta pronto.”</strong>
+            <span class="gb-en">Rest and be kind to yourself these days. See you soon.</span>
+          </div>
+
+          <div class="context-box">
+            <strong>“Que estés muy bien, nos vemos el jueves.”</strong>
+            <span class="gb-en">I hope you’re doing very well; see you on Thursday.</span>
+          </div>
+
+          <div class="context-box">
+            <strong>“Buen regreso a casa, cuídate.”</strong>
+            <span class="gb-en">Safe trip home, take care.</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-3d btn-pink" onclick="toggleGoodbyesEn()">Show / Hide English</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h2>¿Lista para nuestra próxima clase de español?</h2>
+      <p>Ready for our next Spanish lesson? Let’s keep practicing step by step at your pace.</p>
+      <a class="cta-btn" href="https://preply.com" target="_blank" rel="noopener noreferrer">
+        Reserva una clase en Preply / Book a lesson on Preply
+      </a>
+    </div>
+
+    <footer>Spanish Lessons with María • Lesson 4 Adapted for Emily</footer>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFlips(show) {
+      document.querySelectorAll('#verb-cards .flip-card').forEach(c => c.classList.toggle('flipped', show));
+    }
+
+    function normalize(str) {
+      return str.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function validateVerb(inp) {
+      const val = normalize(inp.value);
+      const ans = normalize(inp.dataset.answer);
+      const fb = document.getElementById('fb-' + inp.id);
+      if (!val) {
+        inp.classList.remove('correct', 'incorrect');
+        fb.textContent = '';
+        return;
+      }
+      if (val === ans) {
+        inp.classList.remove('incorrect');
+        inp.classList.add('correct');
+        fb.textContent = '¡Muy bien!';
+        fb.style.color = '#138A7E';
+      } else {
+        inp.classList.remove('correct');
+        inp.classList.add('incorrect');
+        fb.textContent = 'Try again';
+        fb.style.color = '#E11D48';
+      }
+    }
+
+    function checkVerbs() {
+      document.querySelectorAll('.ans-input').forEach(validateVerb);
+    }
+
+    function resetVerbs() {
+      document.querySelectorAll('.ans-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('correct', 'incorrect');
+        document.getElementById('fb-' + inp.id).textContent = '';
+      });
+      document.getElementById('v1').focus();
+    }
+
+    const vInputs = Array.from(document.querySelectorAll('.ans-input'));
+    vInputs.forEach((inp, idx) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          validateVerb(inp);
+          if (idx + 1 < vInputs.length) vInputs[idx + 1].focus();
+        }
+      });
+    });
+
+    function checkQ(btn, isRight) {
+      const row = btn.parentElement.querySelectorAll('.q-btn');
+      row.forEach(b => b.classList.remove('right', 'wrong'));
+      btn.classList.add(isRight ? 'right' : 'wrong');
+    }
+
+    const matchLevels = {
+      1: [
+        { p: '1', es: 'la ansiedad', en: 'anxiety' },
+        { p: '2', es: 'el apego', en: 'attachment' },
+        { p: '3', es: 'la autoestima', en: 'self-esteem' },
+        { p: '4', es: 'la empatía', en: 'empathy' },
+        { p: '5', es: 'la validación', en: 'validation' },
+        { p: '6', es: 'el autoconocimiento', en: 'self-awareness' }
+      ],
+      2: [
+        { p: '1', es: 'escuchar', en: 'to listen' },
+        { p: '2', es: 'ayudar', en: 'to help' },
+        { p: '3', es: 'hablar', en: 'to speak / talk' },
+        { p: '4', es: 'preparar', en: 'to prepare' },
+        { p: '5', es: 'tomar', en: 'to drink / take' },
+        { p: '6', es: 'estudiar', en: 'to study' }
+      ]
+    };
+
+    let currentLevel = 1;
+    let selEs = null, selEn = null, done = 0;
+
+    function setMatchLevel(lvl) {
+      currentLevel = lvl;
+      document.getElementById('lvl1-btn').classList.toggle('active', lvl === 1);
+      document.getElementById('lvl2-btn').classList.toggle('active', lvl === 2);
+      renderMatch();
+    }
+
+    function renderMatch() {
+      const pairs = matchLevels[currentLevel];
+      const esOrder = [...pairs].sort(() => Math.random() - 0.5);
+      const enOrder = [...pairs].sort(() => Math.random() - 0.5);
+
+      document.getElementById('m-es').innerHTML = esOrder
+        .map(x => `<button class="match-btn" data-p="${x.p}" onclick="pickMatch(this, 'es')">${x.es}</button>`)
+        .join('');
+      document.getElementById('m-en').innerHTML = enOrder
+        .map(x => `<button class="match-btn" data-p="${x.p}" onclick="pickMatch(this, 'en')">${x.en}</button>`)
+        .join('');
+
+      selEs = null;
+      selEn = null;
+      done = 0;
+      document.getElementById('m-status').textContent = 'Matched: 0 / 6 pairs';
+    }
+
+    function pickMatch(btn, side) {
+      if (btn.classList.contains('matched')) return;
+      if (side === 'es') {
+        document.querySelectorAll('#m-es .match-btn').forEach(b => b.classList.remove('selected'));
+        selEs = btn;
+      } else {
+        document.querySelectorAll('#m-en .match-btn').forEach(b => b.classList.remove('selected'));
+        selEn = btn;
+      }
+      btn.classList.add('selected');
+
+      if (selEs && selEn) {
+        if (selEs.dataset.p === selEn.dataset.p) {
+          selEs.classList.remove('selected');
+          selEn.classList.remove('selected');
+          selEs.classList.add('matched');
+          selEn.classList.add('matched');
+          done++;
+          document.getElementById('m-status').textContent =
+            done === 6
+              ? (currentLevel === 1
+                  ? '¡Excelente! Level 1 complete — try Level 2 (-ar Verbs)!'
+                  : '¡Increíble! Both levels completed!')
+              : `Matched: ${done} / 6 pairs`;
+          selEs = null;
+          selEn = null;
+        } else {
+          const a = selEs, b = selEn;
+          a.classList.add('temp-wrong');
+          b.classList.add('temp-wrong');
+          setTimeout(() => {
+            a.classList.remove('selected', 'temp-wrong');
+            b.classList.remove('selected', 'temp-wrong');
+          }, 500);
+          selEs = null;
+          selEn = null;
+        }
+      }
+    }
+
+    function resetMatch() {
+      renderMatch();
+    }
+
+    renderMatch();
+
+    function toggleGoodbyesEn() {
+      document.querySelectorAll('#goodbyes-list .gb-en').forEach(el => {
+        el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
